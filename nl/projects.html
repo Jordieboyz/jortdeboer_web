@@ -59,12 +59,24 @@
     <div class="intro">
       <h2 class="projects-title">Project Portfolio</h2>
       <p class="projects-sub-title">Een selectie van projecten gecategoriseerd op complexiteit van de technische stack. Gebruik de filters om je weergave te verfijnen. </p>
+      <div class="project-search">
+        <label for="project-search-input">Projecten zoeken</label>
+        <div class="project-search-control">
+          <i class="ph ph-magnifying-glass project-search-icon" aria-hidden="true"></i>
+          <input id="project-search-input" class="project-search-input" type="search" autocomplete="off" placeholder="Zoek op titel, beschrijving of technologie...">
+          <button class="project-search-clear" type="button" aria-label="Projectzoekopdracht wissen" hidden>
+            <i class="ph ph-x"></i>
+          </button>
+        </div>
+      </div>
     </div>
+
     <div class="project-view">
       <aside class="project-index">
         <div class="mobile-buttons" hidden></div>
         <!-- Content will be injected here by JavaScript -->
         <div class="project-categories"></div>
+        <h3 class="project-index-heading">Chronologisch overzicht</h3>
         <ol class="idx"></ol>
       </aside>
       <div class="project-list">
@@ -74,13 +86,29 @@
   </section>
 
   <div class="project-case" hidden>
-    <aside class="project-index">
-      <a class="back" href="#">
-        <i class="ph ph-arrow-left"></i> 
-        Terug naar projecten
-      </a>
-      <ol class="idx"></ol>
-    </aside>
+    <div class="case-dock">
+      <div class="case-dock-inner">
+        <div class="case-dock-bar">
+          <a href="#projects" class="back-link">
+            <i class="ph ph-arrow-left" aria-hidden="true"></i>
+            <span>Terug naar projecten</span>
+          </a>
+          <div class="current-paragraph">
+            <span class="current-paragraph-label">Je leest</span>
+            <span class="current-paragraph-title"></span>
+          </div>
+          <div class="case-control">
+            <button type="button" class="step-btn next-btn" aria-label="Volgende sectie" title="Volgende sectie"><i class="ph ph-arrow-down" aria-hidden="true"></i></button>
+            <span class="case-counter" aria-label="Sectie {current} van {total}">00 / 00</span>
+            <button type="button" class="step-btn back-btn" aria-label="Vorige sectie" title="Vorige sectie" disabled><i class="ph ph-arrow-up" aria-hidden="true"></i></button>
+            <button type="button" class="step-btn browse-btn" aria-label="Toon alle secties" title="Toon alle secties" aria-controls="case-paragraph-menu" aria-expanded="false"><i class="ph ph-list-bullets" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+      <div id="case-paragraph-menu" class="case-paragraph-menu" hidden>
+        <ol class="case-paragraph-menu-list"></ol>
+      </div>
+    </div>
     <main id="cmain"></main>
   </div>
 

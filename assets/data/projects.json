@@ -410,11 +410,6 @@
           "site" : "Github",
           "web" : "https://github.com/Jordieboyz/jortdeboer_web",
           "icon" : "github-logo"
-        },
-        {
-          "site" : "Web",
-          "web": "https://jortdeboer.me/",
-          "icon": "globe"
         }
       ]
     },

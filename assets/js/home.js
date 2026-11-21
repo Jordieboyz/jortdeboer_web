@@ -89,8 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function route(){
 
   const [catId = '', projId = ''] = location.hash.replace(/^#/, '').replace(/^\//, '').split('/');
-  if(catId)
-    updateTreeState(catId, projId);
+  updateTreeState(catId, projId);
 
   if(projId)
     swapDetailStage();
@@ -108,6 +107,10 @@ export function updateTreeState(catId = null, pId = null) {
   select('.tree-group', true).forEach(groupEl => {
     groupEl.classList.toggle('expanded', groupEl.dataset.cat === catId);
   })
+
+  select('.tree-project-item.active', true).forEach(projectEl => {
+    projectEl.classList.remove('active');
+  });
 
   if(pId){
     select(`.tree-group[data-cat=${catId}] .tree-project-item`, true).forEach(p => 

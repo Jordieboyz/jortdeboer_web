@@ -81,6 +81,17 @@ export const localTranslations = Object.freeze({
     "static": {
       "sub.title": "Een selectie van projecten gecategoriseerd op complexiteit van de technische stack. Gebruik de filters om je weergave te verfijnen.",
       "projects.portfolio": "Project Portfolio",
+      "projects.search.label": "Projecten zoeken",
+      "projects.search.placeholder": "Zoek op titel, beschrijving of technologie...",
+      "projects.search.clear": "Projectzoekopdracht wissen",
+      "projects.search.empty": "Geen projecten gevonden voor deze zoekopdracht.",
+      "projects.search.reset": "Zoekopdracht wissen",
+      "projects.index.heading": "Chronologisch overzicht",
+      "projects.case.current": "Je leest",
+      "projects.case.next": "Volgende sectie",
+      "projects.case.previous": "Vorige sectie",
+      "projects.case.browse": "Toon alle secties",
+      "projects.case.counter": "Sectie {current} van {total}",
       "back": "Terug naar projecten"
     },
     "dynamic": {
@@ -93,8 +104,13 @@ export const localTranslations = Object.freeze({
       "case.meta.category": "Categorie",
       "case.meta.tech-stack": "Technologieën",
       "case.meta.ongoing": "Lopend",
-      "project.card.head": "Relevante Programmeer Talen :",
-      "btn.show.more": "Bekijk meer"
+      "project.card.stack-heading": "Relevante stack",
+      "project.card.source-heading": "Broncode",
+      "project.card.external-heading": "Externe links",
+      "project.card.source-code": "Broncode",
+      "project.card.external-link": "Externe link",
+      "project.card.case-label": "Projectverhaal & notities",
+      "btn.show.more": "Lees meer over dit project"
     }
   },
   "components": {
@@ -822,11 +838,6 @@ export const projectsData = Object.freeze([
         "site": "Github",
         "web": "https://github.com/Jordieboyz/jortdeboer_web",
         "icon": "github-logo"
-      },
-      {
-        "site": "Web",
-        "web": "https://jortdeboer.me/",
-        "icon": "globe"
       }
     ]
   },

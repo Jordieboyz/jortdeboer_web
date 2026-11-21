@@ -655,6 +655,7 @@ export class CategoryRenderer extends BaseRenderer {
     const buttonParent = select('.mobile-buttons');
     const projectAside = select('#projects .project-index');
     const projectIndex = select('.project-category-dialog .idx') || select('#projects .idx');
+    const projectIndexHeading = select('.project-index-heading');
     let projectDialog = select('.project-category-dialog');
 
     if(this.options.isMobileLayout){
@@ -665,7 +666,7 @@ export class CategoryRenderer extends BaseRenderer {
       projectDialog.querySelector('.project-category-group')
         .replaceChildren(...this.parent.children);
       projectDialog.querySelector('.project-selection-group')
-        .replaceChildren(projectIndex);
+        .replaceChildren(projectIndexHeading, projectIndex);
       buttonParent.replaceChildren(
         this.createMobileButtons('category-toggle', translations("dialog.toggle.title", 'projects')),
         this.createMobileButtons('project-toggle', 'Project')
@@ -680,7 +681,7 @@ export class CategoryRenderer extends BaseRenderer {
       this.parent.replaceChildren(
         ...projectDialog.querySelector('.project-category-group').children
       );
-      projectAside.append(projectIndex);
+      projectAside.append(projectIndexHeading, projectIndex);
       projectDialog.remove();
     }
     buttonParent.replaceChildren();
@@ -744,57 +745,89 @@ export class ProjectRenderer extends BaseRenderer {
   render(){
     const pId = this.data.id;
     const categories = getProjectCategories(this.data);
-    const categoryNames = categories
-      .map(id => this.options.categories.find(category => category.id === id)?.title)
-      .filter(Boolean);
     const primaryCategory = categories[0];
     const accent = this.options.categories.find(category => category.id === primaryCategory)?.customColor ?? 'var(--color-primary)';
+    const technologies = (this.data.relProgLang ?? [])
+      .map(id => DATA.proglangs.find(language =>
+        language.id === (id === 'javascript' ? 'js' : id)
+      ))
+      .filter(Boolean);
+    const links = (this.data.links ?? [])
+      .filter(link => typeof link.web === 'string' && link.web.trim());
+    const sourceLinks = links.filter(link => link.icon === 'github-logo');
+    const externalLinks = links.filter(link => link.icon !== 'github-logo');
+    const renderLinks = (items, type) => items.map(link =>
+      a(`project-card-resource-link project-card-resource-${type}`, [
+        ph_icon(link.icon),
+        span('project-card-resource-name', link.site),
+        span('project-card-resource-type', translations(
+          type === 'source' ? 'project.card.source-code' : 'project.card.external-link',
+          'projects'
+        ))
+      ], {
+        href: link.web,
+        target: '_blank',
+        rel: 'noopener noreferrer'
+      })
+    );
+    const linkGroups = [
+      sourceLinks.length ? div('project-card-link-group', [
+        span('project-card-head', translations('project.card.external-heading', 'projects')),
+        div('project-card-link-list', renderLinks(sourceLinks, 'source'))
+      ]) : '',
+      externalLinks.length ? div('project-card-link-group', [
+        span('project-card-head', translations('project.card.external-heading', 'projects')),
+        div('project-card-link-list', renderLinks(externalLinks, 'external'))
+      ]) : ''
+    ];
+
     return div('project-item', [
-      div('card-image-container', [
-        span('cat-tag', [
-          ph_icon(this.data.icon),
-          categoryNames.join(' · ')
-        ]),
-        img('',[],{ src : this.data.banner, alt : this.data.title })
-      ]
-      ),
+      div('card-image-container', img('', [], { src: this.data.banner, alt: this.data.title })),
       div('project-content', [
-        div('project-card-meta', [
-          div('status', span('', this.data.date ? translations('project.status.completed', 'projects') : translations('project.status.dev', 'projects'))),
-          span('', this.data.date)
-        ]),
-        h2('project-card-title', [ph_icon(this.data.icon), this.data.title]),
-        p('project-card-focus', this.data.focus),
-        p('project-card-description', this.data.short),
-        span('project-card-head', translations('project.card.head', 'projects')),
-        ul('project-card-langs', this.data.relProgLang.map(l =>  li('', l) )),
-        div('project-card-links', [
-          a('btn project-card-case-btn', translations('btn.show.more', 'projects'), 
-            {
-              href : `#/${this.data.id}`,
-              onClick : (e) => {
-                e.stopPropagation();
-                e.preventDefault();
-                emit(e.currentTarget, APP_EVENTS.PROJECT_SHOW_CASE, { 
-                  projId : pId
-                })
-              }
-            }
-          ),
-          div('source-links', this.data.links
-            .filter(l => typeof l.web === 'string' && l.web.trim())
-            .map(l => 
-            a('btn project-card-btn', [
-              ph_icon(l.icon),
-              span('', l.site)
-            ], {
-              href : l.web,
-              target : '_blank',
-              rel : 'noopener noreferrer'
-            })
-          ))
+        div('project-card-main', [
+          div('project-card-summary', [
+            h2('project-card-title', [
+              ph_icon(this.data.icon),
+              this.data.title
+            ]),
+            p('project-card-focus', this.data.focus),
+            div('project-card-summary-divider', [], { 'aria-hidden': 'true' }),
+            p('project-card-description', this.data.short)
+          ]),
+          div('project-card-details', [
+            div('project-card-stack', [
+              span('project-card-head', translations('project.card.stack-heading', 'projects')),
+              ul('project-card-langs', technologies.map(language =>
+                li('', [
+                  img('project-card-language-logo', [], {
+                    src: language.svg,
+                    alt: '',
+                    'aria-hidden': 'true'
+                  }),
+                  span('', language.title)
+                ])
+              ))
+            ]),
+            ...linkGroups
+          ])
         ])
-      ])// add empty project page when none are here?
+      ]),
+      div('project-card-footer', [
+        span('project-card-footer-label', translations('project.card.case-label', 'projects')),
+        a('project-card-case-btn', [
+          span('', translations('btn.show.more', 'projects')),
+          ph_icon('arrow-right')
+        ], {
+          href: `#/${this.data.id}`,
+          onClick: (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            emit(e.currentTarget, APP_EVENTS.PROJECT_SHOW_CASE, {
+              projId: pId
+            });
+          }
+        })
+      ])
     ], {
       // hidden : false,
       'data-cat' : categories.join(' '),
