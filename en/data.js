@@ -81,6 +81,17 @@ export const localTranslations = Object.freeze({
     "static": {
       "sub.title": "A selection of projects categorized by technical stack complexity. Use the filters to focus your view.",
       "projects.portfolio": "Project Portfolio",
+      "projects.search.label": "Search projects",
+      "projects.search.placeholder": "Search by title, description, or technology...",
+      "projects.search.clear": "Clear project search",
+      "projects.search.empty": "No projects match your search.",
+      "projects.search.reset": "Clear search",
+      "projects.index.heading": "Chronological Index",
+      "projects.case.current": "Reading",
+      "projects.case.next": "Next section",
+      "projects.case.previous": "Previous section",
+      "projects.case.browse": "Show all sections",
+      "projects.case.counter": "Section {current} of {total}",
       "back": "Back to projects"
     },
     "dynamic": {
@@ -93,8 +104,13 @@ export const localTranslations = Object.freeze({
       "case.meta.category": "Category",
       "case.meta.tech-stack": "Tech stack",
       "case.meta.ongoing": "Ongoing",
-      "project.card.head": "Relevant Programming Languages :",
-      "btn.show.more": "Show more"
+      "project.card.stack-heading": "Relevant stack",
+      "project.card.source-heading": "Source code",
+      "project.card.external-heading": "External links",
+      "project.card.source-code": "Source code",
+      "project.card.external-link": "External link",
+      "project.card.case-label": "Case study & notes",
+      "btn.show.more": "Read more about this project"
     }
   },
   "components": {
@@ -822,11 +838,6 @@ export const projectsData = Object.freeze([
         "site": "Github",
         "web": "https://github.com/Jordieboyz/jortdeboer_web",
         "icon": "github-logo"
-      },
-      {
-        "site": "Web",
-        "web": "https://jortdeboer.me/",
-        "icon": "globe"
       }
     ]
   },

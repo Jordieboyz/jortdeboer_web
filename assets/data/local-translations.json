@@ -102,6 +102,50 @@
           "en" : "Project Portfolio",
           "nl" : "Project Portfolio"
         },
+        "projects.search.label" : {
+          "en" : "Search projects",
+          "nl" : "Projecten zoeken"
+        },
+        "projects.search.placeholder" : {
+          "en" : "Search by title, description, or technology...",
+          "nl" : "Zoek op titel, beschrijving of technologie..."
+        },
+        "projects.search.clear" : {
+          "en" : "Clear project search",
+          "nl" : "Projectzoekopdracht wissen"
+        },
+        "projects.search.empty" : {
+          "en" : "No projects match your search.",
+          "nl" : "Geen projecten gevonden voor deze zoekopdracht."
+        },
+        "projects.search.reset" : {
+          "en" : "Clear search",
+          "nl" : "Zoekopdracht wissen"
+        },
+        "projects.index.heading" : {
+          "en" : "Chronological Index",
+          "nl" : "Chronologisch overzicht"
+        },
+        "projects.case.current" : {
+          "en" : "Reading",
+          "nl" : "Je leest"
+        },
+        "projects.case.next" : {
+          "en" : "Next section",
+          "nl" : "Volgende sectie"
+        },
+        "projects.case.previous" : {
+          "en" : "Previous section",
+          "nl" : "Vorige sectie"
+        },
+        "projects.case.browse" : {
+          "en" : "Show all sections",
+          "nl" : "Toon alle secties"
+        },
+        "projects.case.counter" : {
+          "en" : "Section {current} of {total}",
+          "nl" : "Sectie {current} van {total}"
+        },
         "back" : { 
           "en" : "Back to projects",
           "nl" : "Terug naar projecten"
@@ -144,13 +188,33 @@
           "en": "Ongoing",
           "nl": "Lopend"
         },
-        "project.card.head" : {
-          "en" : "Relevant Programming Languages :",
-          "nl" : "Relevante Programmeer Talen :"
+        "project.card.stack-heading" : {
+          "en" : "Relevant stack",
+          "nl" : "Relevante stack"
+        },
+        "project.card.source-heading" : {
+          "en" : "Source code",
+          "nl" : "Broncode"
+        },
+        "project.card.external-heading" : {
+          "en" : "External links",
+          "nl" : "Externe links"
+        },
+        "project.card.source-code" : {
+          "en" : "Source code",
+          "nl" : "Broncode"
+        },
+        "project.card.external-link" : {
+          "en" : "External link",
+          "nl" : "Externe link"
+        },
+        "project.card.case-label" : {
+          "en" : "Case study & notes",
+          "nl" : "Projectverhaal & notities"
         },
         "btn.show.more" : { 
-          "en" : "Show more",
-          "nl" : "Bekijk meer"
+          "en" : "Read more about this project",
+          "nl" : "Lees meer over dit project"
         }
       }
     },
