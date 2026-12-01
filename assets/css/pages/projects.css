@@ -783,7 +783,6 @@
   >>> Project Case Content
 --------------------------------------------------------------*/
 .cs{scroll-margin-top:calc(var(--header-height) + env(safe-area-inset-top,0px) + 1.2rem);margin-bottom:2.8rem}
-.cs p{max-width:44rem;margin:0 0 1rem}
 .case-image{max-width:68rem;margin:1.75rem 0 0}
 .case-image img{display:block;width:100%;height:auto;border:1px solid var(--color-border);border-radius:12px}
 .cs-head {

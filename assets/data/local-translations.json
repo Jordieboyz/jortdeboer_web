@@ -209,8 +209,8 @@
           "nl" : "Externe link"
         },
         "project.card.case-label" : {
-          "en" : "Case study & notes",
-          "nl" : "Projectverhaal & notities"
+          "en" : "",
+          "nl" : ""
         },
         "btn.show.more" : { 
           "en" : "Read more about this project",

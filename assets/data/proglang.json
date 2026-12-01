@@ -24,7 +24,7 @@
       "color": "#f97316",
       "icon": "ph ph-browser",
       "glow": "rgba(249, 115, 22, 0.4)",
-      "svg": "/jortdeboer_web/assets/res/logo/html.svg",
+      "svg": "/jortdeboer_web/assets/res/logo/css.svg",
       "complexity" : "L3"
     },
     {
@@ -52,6 +52,19 @@
       "glow": "rgba(229, 231, 235, 0.4)",
       "svg": "/jortdeboer_web/assets/res/logo/unity.svg",
       "complexity" : "L3"
+    },
+    {
+      "id": "csharp",
+      "title": "CSharp",
+      "subtitle": {
+        "nl": "Scripting",
+        "en": "Scripting"
+      },
+      "color": "#9179E4",
+      "icon": "ph ph-scroll",
+      "glow": "rgba(145, 121, 228, 0.4)",
+      "svg": "/jortdeboer_web/assets/res/logo/csharp.svg",
+      "complexity" : "L1"
     },
     {
       "id": "office",

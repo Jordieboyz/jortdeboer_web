@@ -109,7 +109,7 @@ export const localTranslations = Object.freeze({
       "project.card.external-heading": "Externe links",
       "project.card.source-code": "Broncode",
       "project.card.external-link": "Externe link",
-      "project.card.case-label": "Projectverhaal & notities",
+      "project.card.case-label": "",
       "btn.show.more": "Lees meer over dit project"
     }
   },
@@ -553,7 +553,7 @@ export const proglangs = Object.freeze([
     "color": "#f97316",
     "icon": "ph ph-browser",
     "glow": "rgba(249, 115, 22, 0.4)",
-    "svg": "/jortdeboer_web/assets/res/logo/html.svg",
+    "svg": "/jortdeboer_web/assets/res/logo/css.svg",
     "complexity": "L3"
   },
   {
@@ -575,6 +575,16 @@ export const proglangs = Object.freeze([
     "glow": "rgba(229, 231, 235, 0.4)",
     "svg": "/jortdeboer_web/assets/res/logo/unity.svg",
     "complexity": "L3"
+  },
+  {
+    "id": "csharp",
+    "title": "CSharp",
+    "subtitle": "Scripting",
+    "color": "#9179E4",
+    "icon": "ph ph-scroll",
+    "glow": "rgba(145, 121, 228, 0.4)",
+    "svg": "/jortdeboer_web/assets/res/logo/csharp.svg",
+    "complexity": "L1"
   },
   {
     "id": "office",
@@ -727,7 +737,7 @@ export const projectsData = Object.freeze([
     "icon": "globe",
     "title": "Persoonlijke Portfolio Website",
     "focus": "Webontwikkeling & UX-design",
-    "short": "Een persoonlijke portfolio-website op maat ontworpen en ontwikkeld met HTML, CSS en JavaScript.",
+    "short": "Een persoonlijke portfolio-website ontworpen en ontwikkeld met HTML, CSS en JavaScript. Zonder voorafgaande ervaring in deze sector was dit zeker een leuke en verrijkende uitdaging.",
     "relProgLang": [
       "html",
       "css",
@@ -736,24 +746,18 @@ export const projectsData = Object.freeze([
     "case": [
       {
         "id": "overview",
-        "layout": "text-image",
-        "title": "Een portfolio dat uitnodigt om te ontdekken",
+        "layout": "full-text",
+        "title": "Een Persoonlijke Omgeving",
         "content": [
-          "Deze website is meer dan een verzameling projectkaarten. Bezoekers kunnen zelf bepalen hoe ze de inhoud verkennen: van een korte kennismaking tot de details die hen interesseren.",
-          "Achter de schermen gebruiken de pagina's een gedeelde, overzichtelijke inhoudsbibliotheek. Elke pagina presenteert die informatie op een andere manier, passend bij wat je zoekt."
-        ],
-        "image": {
-          "src": "/jortdeboer_web/assets/res/projects/banner-portfolio-website.png",
-          "alt": ""
-        }
+          "Dit project is mijn persoonlijke portfolio website, ontworpen om informatie over wie ik ben, mijn interesses, mijn vaardigheden en de projecten waaraan ik heb (mee)gewerkt samen te brengen. Het vormt een centrale plek om mijn werk te presenteren,m ijn ontwikkeling te laten zien en bezoekers een beter beeld te geven van mij als een developer. Het is meer dan alleen een verzameling van projecten. Het is een weerspiegeling van mijn interesses, ambities en dingen die ik leuk vind om te maken."
+        ]
       },
       {
         "id": "content-library",
         "layout": "image-text",
-        "title": "Eén gedeelde inhoudsbibliotheek",
+        "title": "De motivatie",
         "content": [
-          "Zie de inhoud als een kast met gelabelde lades: één voor projecten, één voor categorieën en technieken, en andere voor profielgegevens en de onderdelen van de Over-mij-pagina. De informatie staat los van het ontwerp van de pagina's.",
-          "Zo kan een project op Home kort worden uitgelicht en op Projecten uitgebreider worden verteld, met dezelfde projectinformatie in plaats van twee losse kopieën."
+          "Ik wilde iets voor mezelf creëren en tegelijkertijd mezelf uitdagen om buiten mijn comfortzone te stappen. Het bouwen van een website zonder extra tools zoals een websitemaker bood mij de mogelijkheid om iets nieuws te leren, praktische ervaringen op te doen en een andere kant van softwareontwikkeling te ontdekken. Daarnaast wilde ik een platform waarop ik mijn projecten op een manier kan presenteren die bij mijn persoonlijkheid past en waarin ze de aandacht krijgen die ze verdienen. In plaats van gebruik te maken van een bestaande templates, wilde ik iets makken dat echt van mijzelf is en ik ook kan uitleggen wanneer daar naar gevraagd word."
         ],
         "image": {
           "src": "/jortdeboer_web/assets/res/projects/banner-portfolio-website.png",
@@ -763,11 +767,10 @@ export const projectsData = Object.freeze([
       {
         "id": "page-experiences",
         "layout": "full-text",
-        "title": "Drie pagina's, drie manieren om te ontdekken",
+        "title": "Het Ontwikkelproces",
         "content": [
-          "Home is de korte rondleiding. Kies bijvoorbeeld software of gameontwikkeling om bijpassende projecten direct op de pagina te bekijken.",
-          "Over mij is opgebouwd als een reeks hoofdstukken. Scroll of kies een onderdeel om meer te ontdekken over persoonlijke details, interesses, technieken en mijlpalen.",
-          "Projecten is de volledige catalogus. Filter de projecten, open een project dat je aanspreekt en gebruik de sectielinks om door het verhaal te navigeren. Op een telefoon veranderen de keuzes voor categorie en project in compacte menu's."
+          "De volledige website is gebouwd met HTML, CSS en Javascript, zonder gebruik te maken van externe frameworks of third party libraries (behalve Typed.js voor het animeren van de text op de home pagina). Omdat ik nog geen ervaring had met webontwikkeling, moest ik leren hoe deze technologieën samenwerken. Van het structureren van pagina's en het vormgeven van componenten tot het implementeren van interactieve functionaliteit. Ik wilde begrijpen wat er achter de schermen gebeuert, in plaats van te vertrouwen op abstracties die het werk voor mij doen.",
+          "Om de website onderhoudbaar te houden en te voorkomen dat de code op meerdere pagina's en in verschillende talen onnodig werd herhaald, heb ik een eigen buildscript in Python ontwikkeld. Dit script maakt gebruik van HTML-templates om pagina's op basis van herbruikbare structuren te genereren, waardoor gedeelde elementen consistent blijven en tegelijkertijd verschillende content en talen ondersteund worden. Daarnaast worden delen van de website dynamisch gegenereerd met JavaScript, waardoor projectinformatie en andere content eenvoudiger te beheren zijn zonder iedere afzonderlijke pagina handmatig aan te passen. Tijdens het hele proces heb ik de code zelf geschreven, waarbij ik taalmodellen gebruikte als hulpmiddel om onbekende concepten te begrijpen, problemen op te lossen en mogelijke oplossing te verkennem, in plaats van simpelweg code over te nemen."
         ],
         "image": {
           "src": "/jortdeboer_web/assets/res/projects/banner-portfolio-website.png",
@@ -786,50 +789,13 @@ export const projectsData = Object.freeze([
       {
         "id": "behind-the-scenes",
         "layout": "full-text",
-        "title": "Van informatie naar interactieve pagina's",
+        "title": "Tot slot",
         "content": [
-          "Voordat de site wordt gepubliceerd, leest build/build_site.py de JSON-inhoud en herbruikbare HTML-sjablonen. Daarna genereert het pagina's en JavaScript-data voor zowel Engels als Nederlands. Zo blijven de twee taalversies op elkaar afgestemd zonder elke pagina handmatig te dupliceren.",
-          "In de browser gebruiken JavaScript-modules die data voor categorie-filters, projectverhalen, onderdelen op Over mij en navigatie. HTML levert de structuur van de pagina en CSS past de indeling aan grote en kleine schermen aan. Het diagram laat zien hoe alles samenkomt."
+          "Dit project bleek uiteindelijk een stuk groter te zijn dan ik aanvankelijk had verwacht. Het ontwerpen, bouwen en verfijnen van een website vanaf de grond kost behoorlijk wat tijd, geduld en toewijding, maar het eindresultaat maakt dat meer dan de moeite waard. Ik heb ontzettend veel geleerd, niet alleen over webontwikkeling, maar ook over probleemoplossend denken, het structureren van projecten en het bepalen wanneer iets goed genoeg is om verder te gaan. De website zal waarschijnlijk nooit echt af zijn, omdat er altijd wel iets te verbeteren of toe te voegen valt. Toch is leren herkennen wanneer een project een goed genoeg niveau heeft bereikt om verder te gaan minstens zo waardevol als streven naar perfectie."
         ],
         "image": {
           "src": "/jortdeboer_web/assets/res/portfolio-under-the-hood-nl.svg",
           "alt": "Diagram dat laat zien hoe gedeelde portfolio-informatie terechtkomt op Home, Over mij en Projecten, en hoe het bouwproces en de taalversies samenwerken."
-        }
-      },
-      {
-        "id": "language",
-        "title": "Van taal wisselen en je plek behouden",
-        "content": [
-          "Engelse en Nederlandse teksten staan bij de informatie waar ze bij horen. Het bouwproces maakt voor elke taal een eigen versie van de site, zodat je na het wisselen op de bijbehorende versie van dezelfde pagina terechtkomt.",
-          "De taalkeuze wordt in de browser opgeslagen. Ook bewaart de site tijdens het wisselen je leespositie, zodat je ongeveer op dezelfde plek verder kunt lezen."
-        ],
-        "image": {
-          "src": "",
-          "alt": ""
-        }
-      },
-      {
-        "id": "design-decisions",
-        "title": "Een paar belangrijke ontwerpkeuzes",
-        "content": [
-          "De pagina's hebben verschillende indelingen, omdat bezoekers verschillende dingen zoeken: een snel overzicht, een persoonlijke kennismaking of meer informatie over een bepaald project. Gedeelde informatie houdt die weergaven met elkaar verbonden.",
-          "De indelingen passen zich ook aan kleinere schermen aan. Projectfilters zijn bijvoorbeeld makkelijker te gebruiken op een telefoon wanneer ze als compact keuzemenu openen in plaats van naast de projectlijst te staan."
-        ],
-        "image": {
-          "src": "/jortdeboer_web/assets/res/projects/banner-portfolio-website.png",
-          "alt": ""
-        }
-      },
-      {
-        "id": "what-i-learned",
-        "title": "Wat ik van dit project heb geleerd",
-        "content": [
-          "Een portfolio kan tegelijk een presentatie en een klein, bruikbaar product zijn. De informatie ordenen, elke pagina makkelijk verkenbaar maken en de ervaring samenhangend houden in verschillende talen en op verschillende schermformaten horen allemaal bij het bouwen ervan.",
-          "Het resultaat is makkelijker uit te breiden: nieuw werk kan aan de inhoudsbibliotheek worden toegevoegd en daarna worden getoond op de plekken waar bezoekers er het meest aan hebben."
-        ],
-        "image": {
-          "src": "/jortdeboer_web/assets/res/projects/banner-portfolio-website.png",
-          "alt": ""
         }
       }
     ],
@@ -851,17 +817,17 @@ export const projectsData = Object.freeze([
     "icon": "castle-turret",
     "title": "Pixel Conquest",
     "focus": "Gameontwikkeling",
-    "short": "Een snel real-time pixelspel gebouwd in Unity met C#.",
+    "short": "Een 2D real-time strategiespel ontwikkeld in Unity, met slimme AI-tegenstanders en zelfgemaakte pixelart. Het doel is om gebieden te veroveren door tijd en middelen strategisch in te zetten.",
     "relProgLang": [
       "unity",
-      "c-cpp"
+      "csharp"
     ],
     "case": [
       {
         "id": "overview",
         "layout": "text-image",
-        "title": "Een strijd om iedere tegel",
-        "content": "Pixel Conquest is een real-time strategiespel waarin het doel is om je territorium uit te breiden, grondstoffen te verzamelen en een leger op te bouwen dat sterk genoeg is om je tegenstanders te verslaan. Het speelveld bestaat uit een zeshoekig raster, waarbij iedere speler begint vanuit een eigen basis. Vanaf dat moment telt iedere beslissing: welke grondstoffen verover je, waar stuur je je troepen naartoe en wanneer zet je de aanval in?\\n\\nIk heb het spel ontwikkeld in Unity met C# en daarbij de onderliggende systemen gebouwd voor wereldgeneratie, grondstoffenbeheer, troepenbesturing, gevechten en AI. Spelers bedienen het speelveld rechtstreeks: ze selecteren troepen, verplaatsen deze naar aangrenzende tegels, splitsen hun eenheden op en kopen versterkingen vanuit hun basis. Het doel is eenvoudig, maar het vinden van de juiste balans tussen uitbreiding, verdediging en aanval maakt iedere wedstrijd een strategische uitdaging.",
+        "title": "Een real time strategiespel",
+        "content": "Pixel Conquest is een 2D-strategiespel waarin spelers zetten doen en proberen gebieden te veroveren. Ik heb het spel samen met een klein team ontwikkeld in Unity, als onderdeel van de minor Game Development tijdens mijn uitwisselingssemester in Finland. We combineerden onze verschillende vaardigheden om samen een spel te maken. Met de kleurrijke pixelstijl en de nadruk op strategie hebben we onze eigen draai gegeven aan het genre.",
         "image": {
           "src": "/jortdeboer_web/assets/res/projects/banner-pixel-conquest.png",
           "alt": ""
@@ -870,8 +836,8 @@ export const projectsData = Object.freeze([
       {
         "id": "world",
         "layout": "image-text",
-        "title": "Een dynamisch speelveld opbouwen",
-        "content": "Iedere wedstrijd speelt zich af op een procedureel gegenereerde zeshoekige kaart. In plaats van gebruik te maken van een vast level, heb ik een systeem gebouwd dat tijdens het opstarten spelersbasissen, ijzererts, houtvoorraden en ander terrein plaatst. De plaatsingslogica houdt rekening met minimale afstanden tussen belangrijke locaties, zodat spelers en grondstoffen niet te dicht bij elkaar verschijnen.\\n\\nHet overige terrein wordt gegenereerd met behulp van Perlin noise, waarmee een combinatie van grasland, bergen en meren ontstaat. De kaart schaalt bovendien mee met het ingestelde aantal spelers en ondersteunt wedstrijden met twee tot zes deelnemers. Voor de visuele weergave gebruik ik het Tilemap-systeem van Unity, terwijl een aparte datastructuur het type en de positie van iedere tegel bijhoudt. Hierdoor kunnen de gameplay-systemen de wereld verwerken zonder afhankelijk te zijn van de visuele weergave.",
+        "title": "De Inspiratie Achter het Spel",
+        "content": "Het idee voor Pixel Conquest kwam voort uit de verschillende interesses binnen ons team. Zo hadden we een pixelartist die graag zijn tekenvaardigheden wilde inzetten voor een game. Een ander teamlid was juist enthousiast over strategiespellen waarin spelers om de beurt handelen en proberen steeds meer gebied te veroveren. Door deze interesses samen te brengen, ontstond het idee voor Pixel Conquest. Het was een mooie kans om met verschillende talenten samen aan één project te werken en ieders ideeën en vaardigheden tot hun recht te laten komen.",
         "image": {
           "src": "/jortdeboer_web/assets/res/projects/banner-pixel-conquest.png",
           "alt": ""
@@ -880,18 +846,32 @@ export const projectsData = Object.freeze([
       {
         "id": "troops",
         "layout": "image-text",
-        "title": "Van grondstoffen naar versterkingen",
-        "content": "Het uitbreiden van een leger vraagt om meer dan alleen het produceren van soldaten. Iedere speler beheert twee grondstoffen: hout en ijzer. Deze worden continu gegenereerd, waarbij de hoeveelheid inkomsten afhankelijk is van het aantal grondstoftegels dat de speler bezit. Hout wordt sneller geproduceerd dan ijzer, waardoor het veroveren en behouden van grondstofgebieden een belangrijk onderdeel van de economie vormt.\\n\\nIk heb een troepensysteem ontwikkeld waarmee eenheden kunnen worden gekocht, verplaatst, opgesplitst in kleinere groepen en samengevoegd met bevriende eenheden. Het rekruteren van troepen kost beide grondstoffen. Gevechten worden vervolgens afgehandeld door de omvang van de tegenovergestelde groepen met elkaar te vergelijken. Een grotere groep kan een kleinere verslaan, maar verliest daarbij zelf ook troepen. Zo ontstaat een directe koppeling tussen economische groei en militaire kracht: meer grondstoffen maken grotere legers mogelijk, maar die legers moeten nog steeds zorgvuldig worden ingezet.",
+        "title": "De Gameplay Ontwikkelen",
+        "content": "Dit project was mijn eerste kennismaking met Unity en C# voor gameontwikkeling. Ik hield me voornamelijk bezig met de gameplay en de functionaliteit die nodig was om het spel speelbaar te maken. Zo werkte ik aan de belangrijkste spelmechanieken, zorgde ik ervoor dat de verschillende onderdelen goed met elkaar samenwerkten en implementeerde ik de interacties binnen het spel. Daarnaast ontwierp en maakte ik het grootste deel van de afbeeldingen voor de menuschermen, waarmee ik ook een belangrijke bijdrage leverde aan de uitstraling van het spel.",
         "image": {
           "src": "/jortdeboer_web/assets/res/projects/banner-pixel-conquest.png",
           "alt": ""
         }
       },
       {
-        "id": "ai",
-        "layout": "full-text",
-        "title": "Een tegenstander met een strategie",
-        "content": "Een strategiespel heeft tegenstanders nodig die meer doen dan simpelweg op de speler aflopen. Daarom heb ik een AI-systeem ontwikkeld op basis van een state machine, waarmee computergestuurde spelers kunnen wisselen tussen vier strategische gedragingen: grondstoffen verzamelen, uitbreiden, verdedigen en aanvallen. Een beslissysteem beoordeelt factoren zoals vijandelijke troepen in de buurt, beschikbare grondstoffen en de omvang van het territorium om te bepalen welke strategie de AI moet volgen.\\n\\nBinnen iedere strategie worden troepen aan verschillende rollen toegewezen. Sommige eenheden verzamelen grondstoffen, andere verkennen en veroveren nieuw gebied, terwijl gespecialiseerde groepen belangrijke posities verdedigen of vijandelijke troepen aanvallen. De AI beoordeelt periodiek haar strategie opnieuw, verplaatst troepen en koopt versterkingen. Om door de zeshoekige kaart te navigeren, heb ik een A*-pathfindingalgoritme geïmplementeerd dat routes tussen tegels berekent.\\n\\nTerritorium wordt niet direct veroverd. Troepen moeten een aangrenzende tegel bezetten terwijl een veroveringstimer aftelt. Grotere groepen veroveren tegels sneller. Dit mechanisme geldt ook voor vijandelijk gebied, inclusief de basis van een tegenstander. Door grondstoffenbeheer, pathfinding, troepenverdeling en territoriumverovering te combineren, ontstaat een tegenstander die gebruikmaakt van dezelfde strategische systemen als de speler."
+        "id": "troop2",
+        "layout": "text-image",
+        "title": "Meer dan Alleen een Spel",
+        "content": "Omdat we het spel samen ontwikkelden, verdeelden we de werkzaamheden op basis van ieders interesses en sterke punten. Terwijl ik me bezighield met de gameplay en de menuschermen, werkte een ander teamlid aan de AI die de tegenstander aanstuurde. De overige vormgeving, waaronder de pixelart voor het spel zelf, werd verzorgd door onze pixelartist.\n\nHet samenbrengen van al deze onderdelen in Unity was een leerzame ervaring. Ik kreeg hierdoor een beter beeld van hoe verschillende onderdelen van gameontwikkeling met elkaar samenhangen. Ook leerde ik werken met een game-engine die ik nog niet kende, verschillende systemen met elkaar verbinden en samenwerken aan één gedeeld project.",
+        "image": {
+          "src": "/jortdeboer_web/assets/res/projects/banner-pixel-conquest.png",
+          "alt": ""
+        }
+      },
+      {
+        "id": "troops",
+        "layout": "image-text",
+        "title": "De Gameplay Ontwikkelen",
+        "content": "Pixel Conquest was voor mij een mooie eerste kennismaking met gameontwikkeling. Ik kreeg de kans om met nieuwe tools en technologieën te werken en heb veel geleerd over Unity, C# en het programmeren van gameplay. Daarnaast ontdekte ik hoeveel werk er komt kijken bij het omzetten van een idee naar een daadwerkelijk speelbaar spel.\n\nOok de samenwerking binnen het team maakte het project bijzonder leerzaam. Iedereen bracht eigen vaardigheden en ideeën mee, waardoor we samen iets konden maken wat we individueel waarschijnlijk niet hadden kunnen bereiken. Het was een uitdagend, maar vooral leuk en leerzaam project dat mijn interesse in gameontwikkeling verder heeft aangewakkerd.",
+        "image": {
+          "src": "/jortdeboer_web/assets/res/projects/banner-pixel-conquest.png",
+          "alt": ""
+        }
       },
       {
         "id": "iamge",
@@ -921,7 +901,7 @@ export const projectsData = Object.freeze([
     "icon": "grid-four",
     "title": "Grids",
     "focus": "Multiplayer Gameontwikkeling",
-    "short": "Een lokale multiplayergame in Unity met snelle minigames.",
+    "short": "Een verzameling multiplayer-minigames ontwikkeld in Unity, waarin spelers het tegen elkaar opnemen in verschillende uitdagingen. Volledig zelf ontwikkeld, met de nadruk op multiplayergameplay en competitief speelplezier.",
     "relProgLang": [
       "unity",
       "csharp"
@@ -930,11 +910,8 @@ export const projectsData = Object.freeze([
       {
         "id": "overview",
         "layout": "text-image",
-        "title": "Een multiplayeruitdaging gebaseerd op geheugen",
-        "content": [
-          "Dit project is een multiplayergame ontwikkeld in Unity waarin spelers verschillende kleine uitdagingen kunnen spelen. De belangrijkste uitgewerkte spelmodus is een geheugenspel: spelers krijgen een willekeurig gegenereerde route door een raster te zien, die ze moeten onthouden voordat deze verdwijnt.",
-          "Zodra de route verborgen is, moeten spelers op basis van hun geheugen de finish zien te bereiken. Elke beweging telt: wie buiten de juiste route stapt, wordt teruggezet naar het begin. Met een beperkte hoeveelheid tijd combineert de uitdaging geheugen, navigatie en snelle besluitvorming."
-        ],
+        "title": "Een Competitieve Multiplayerervaring",
+        "content": "Grids is een multiplayergame waarin spelers het tegen elkaar opnemen in verschillende minigames. Elke minigame heeft een eenvoudig spelconcept, maar vraagt om inzicht, snelle reacties en een beetje strategie. In plaats van één groot spelconcept brengt Grids meerdere uitdagingen samen in één competitieve game-ervaring.",
         "image": {
           "src": "",
           "alt": ""
@@ -943,11 +920,8 @@ export const projectsData = Object.freeze([
       {
         "id": "multiplayer",
         "layout": "image-text",
-        "title": "Een lokale multiplayerervaring bouwen",
-        "content": [
-          "Een van de belangrijkste onderdelen van dit project was het implementeren van multiplayerfunctionaliteit. Met Unity Netcode for GameObjects heb ik een host-client-netwerkarchitectuur gebouwd waarmee meerdere spelers aan dezelfde spelsessie kunnen deelnemen.",
-          "Spelers kunnen zelf een sessie hosten of bestaande spellen op hun lokale netwerk ontdekken. De game gebruikt UDP-gebaseerde netwerkdetectie om beschikbare sessies uit te zenden. Hierdoor kunnen andere spelers spellen vinden en deelnemen zonder handmatig een IP-adres in te voeren."
-        ],
+        "title": "De Motivatie",
+        "content": "Tijdens mijn minor Game Development in Finland lag de nadruk vooral op andere aspecten van gameontwikkeling. Multiplayerontwikkeling kwam niet aan bod, terwijl ik juist benieuwd was hoe je spelers met elkaar laat communiceren en tegelijkertijd laat spelen. Daarom besloot ik zelfstandig met dit onderwerp aan de slag te gaan en een multiplayergame te ontwikkelen.",
         "image": {
           "src": "",
           "alt": ""
@@ -956,11 +930,8 @@ export const projectsData = Object.freeze([
       {
         "id": "lobby-system",
         "layout": "text-image",
-        "title": "Een lobby om spelers samen te brengen",
-        "content": [
-          "Voordat een spel begint, komen spelers terecht in een gedeelde lobby waarin ze kunnen zien wie er aan de sessie deelneemt. De lobby houdt bij welke spelers verbonden zijn en of ze klaar zijn om te beginnen.",
-          "De communicatie tussen host en clients is geïmplementeerd met ServerRpc- en ClientRpc-aanroepen. Hierdoor blijft de lobbyinterface gesynchroniseerd tussen spelers en worden verbindingen en verbroken verbindingen verwerkt. Het spel start pas wanneer iedereen gereed is."
-        ],
+        "title": "Multiplayerontwikkeling Verkennen",
+        "content": "De grootste uitdaging was om verschillende spelers met elkaar te verbinden en ervoor te zorgen dat hun spelervaring synchroon bleef. Ik verdiepte me in de netwerkmogelijkheden van Unity en onderzocht hoe hosts, clients en netwerkobjecten samenwerken. Ook ontwikkelde ik een systeem waarmee spelers automatisch beschikbare games op het lokale netwerk kunnen vinden en eraan kunnen deelnemen.",
         "image": {
           "src": "",
           "alt": ""
@@ -969,11 +940,8 @@ export const projectsData = Object.freeze([
       {
         "id": "gameplay-generation",
         "layout": "image-text",
-        "title": "De uitdaging genereren en synchroniseren",
-        "content": [
-          "De geheugenchallenge is gebaseerd op procedurele padgeneratie. In plaats van een vooraf vastgelegde route te gebruiken, genereert het spel een route door een raster van tegels. Hierbij worden willekeurige bewegingen gecombineerd met controles om ongeldige routes en onnodige kruisingen te voorkomen.",
-          "Tijdens multiplayergames genereert de host de route en verspreidt deze via een NetworkList. Hierdoor ontvangt iedere verbonden speler dezelfde uitdaging. Met het Tilemap-systeem van Unity wordt de route geleidelijk zichtbaar gemaakt en vervolgens verborgen voordat de tijdgebonden gameplay begint. De voortgang van iedere speler wordt afzonderlijk bijgehouden."
-        ],
+        "title": "De Multiplayerervaring Bouwen",
+        "content": "Ik heb Grids volledig zelfstandig ontwikkeld, van de verschillende gameplayonderdelen tot de multiplayerfunctionaliteit. Spelers kunnen een lobby aanmaken of deelnemen aan een bestaande sessie. In de lobby zien ze wie er meedoet en kunnen ze aangeven wanneer ze klaar zijn. Zodra iedereen gereed is, kan de host de game starten en wordt de gekozen minigame gesynchroniseerd tussen de verbonden spelers. Daarnaast ontwikkelde ik systemen voor spelersbeheer en minigames, zodat bewegingen, spelstatussen en interacties correct tussen de verschillende clients worden bijgehouden.",
         "image": {
           "src": "",
           "alt": ""
@@ -982,16 +950,13 @@ export const projectsData = Object.freeze([
       {
         "id": "technical-challenges",
         "layout": "full-text",
-        "title": "Netwerken en gameplay samenbrengen",
-        "content": [
-          "Een van de interessantste uitdagingen was ervoor zorgen dat de gameplay consistent werkt op meerdere clients. De host is verantwoordelijk voor het genereren van gedeelde spelgegevens, terwijl clients de gesynchroniseerde informatie ontvangen en hun eigen gameplaylogica uitvoeren. Gesynchroniseerde spelerposities, gedeelde spelstatus en meldingen over voltooide spelers zorgen ervoor dat de sessie gecoördineerd blijft.",
-          "Daarnaast heb ik ParrelSync gebruikt om meerdere instanties van het spel rechtstreeks vanuit de Unity Editor te testen. Hierdoor kon ik meerdere spelers simuleren, netwerkgedrag testen en synchronisatieproblemen opsporen zonder voortdurend afzonderlijke game-executables te bouwen. Dit project gaf me praktische ervaring met multiplayerarchitectuur, asynchrone gameplaylogica, procedurele generatie en de uitdagingen van netwerkgebaseerde games."
-        ]
+        "title": "Terugblik",
+        "content": "Met Grids heb ik me verdiept in een onderdeel van gameontwikkeling waar ik nog weinig ervaring mee had. Vooral het werken met multiplayernetwerken, het synchroniseren van spelers en het oplossen van netwerkgerelateerde problemen waren leerzaam. Door het project volledig zelfstandig op te zetten, heb ik niet alleen mijn kennis van Unity verder uitgebreid, maar ook een goede basis gelegd voor toekomstige multiplayerprojecten."
       }
     ],
     "links": [
       {
-        "site": "Gitlab",
+        "site": "Github",
         "web": "https://github.com/Jordieboyz/GD_TUR_UAS/tree/main/Game%20Development%20Essentials",
         "icon": "github-logo"
       }
@@ -1014,26 +979,7 @@ export const projectsData = Object.freeze([
       "c-cpp"
     ],
     "case": [
-      {
-        "id": "overview",
-        "title": "Overview",
-        "content": "Overview"
-      },
-      {
-        "id": "hardware",
-        "title": "Bringing up the hardware",
-        "content": "Bringing up the hardware"
-      },
-      {
-        "id": "controls",
-        "title": "Reading the controls",
-        "content": "Reading the controls"
-      },
-      {
-        "id": "FPS",
-        "title": "Staying at 60 FPS",
-        "content": "Staying at 60 FPS"
-      }
+      "No content found."
     ],
     "links": [
       {}
@@ -1045,12 +991,12 @@ export const projectsData = Object.freeze([
     ],
     "date": "2024 Q2",
     "id": "sailfishos",
-    "banner": "/jortdeboer_web/assets/res/projects/banner-sfos-fp4.png",
+    "banner": "/jortdeboer_web/assets/res/projects/banner.png",
     "icon": "device-mobile",
-    "title": "SailfishOS op Fairphone 4",
+    "title": "SailfishOS port voor de Fairphone 4",
     "focus": "Mobiele OS-porting & Open Source-bijdragen",
     "images": [],
-    "short": "Een SailfishOS-port voor de Fairphone 4 ontwikkeld.",
+    "short": "Sailfish OS voor het eerst overzetten naar de Fairphone 4. Een open-source teamproject gericht op besturingssysteemontwikkeling, hardwarecompatibiliteit en Linux-gebaseerde mobiele software.",
     "relProgLang": [
       "bash",
       "py",
@@ -1062,8 +1008,7 @@ export const projectsData = Object.freeze([
         "layout": "text-image",
         "title": "Sailfish OS naar de Fairphone 4 brengen",
         "content": [
-          "Het doel van dit project was om Sailfish OS naar de Fairphone 4 te porten. Hierdoor zou het mogelijk worden om een alternatief, privacygericht mobiel besturingssysteem op het toestel te gebruiken. Destijds was dit nog grotendeels onontgonnen terrein en bestond er geen gevestigde Sailfish OS-installatie die gebruikers eenvoudig op de Fairphone 4 konden installeren.",
-          "Als onderdeel van een studententeam moesten we het besturingssysteem aanpassen aan de specifieke hardware van de Fairphone. Dit betekende veel meer dan alleen een bestaand besturingssysteem installeren: we moesten de basis ontwikkelen waarmee Sailfish OS met de hardware kon communiceren en als volwaardig mobiel besturingssysteem kon functioneren."
+          "Dit project richtte zich op het overzetten van Sailfish OS naar de Fairphone 4, een toestel dat nog niet eerder door dit besturingssysteem werd ondersteund. Samen met een team gingen we aan de slag om een alternatief mobiel besturingssysteem geschikt te maken voor nieuwe hardware. Het project was onderdeel van mijn studie en bood ons de mogelijkheid om dieper in mobiele besturingssystemen te duiken en een uitdaging aan te gaan die nog niet eerder was opgepakt."
         ],
         "image": {
           "src": "",
@@ -1073,10 +1018,9 @@ export const projectsData = Object.freeze([
       {
         "id": "architecture",
         "layout": "image-text",
-        "title": "Twee besturingssystemen verbinden",
+        "title": "De Motivatie",
         "content": [
-          "Een van de grootste uitdagingen was dat Sailfish OS en Android op verschillende manieren met hardware communiceren. In plaats van alle hardwaredrivers vanaf nul te ontwikkelen, gebruikten we LineageOS 18.1 als Android-basis. Dit leverde de apparaatspecifieke drivers en hardwarecomponenten die nodig waren voor de Fairphone 4.",
-          "Om deze componenten met Sailfish OS te verbinden, maakten we gebruik van libhybris. Dit is een compatibiliteitslaag waarmee Linux-gebaseerde systemen gebruik kunnen maken van Android-bibliotheken en hardwaredrivers. Hiermee legden we de basis om Sailfish OS boven op de bestaande Android-hardwareondersteuning van de Fairphone te draaien."
+          "Het doel was om de mogelijkheden van de Fairphone 4 uit te breiden door ondersteuning voor Sailfish OS te realiseren. Omdat er nog geen bestaande port voor dit toestel was, konden we niet voortbouwen op een eerdere implementatie. We moesten onderzoeken hoe het besturingssysteem aangepast kon worden aan de hardware en wat er nodig was om het werkend te krijgen. Dat maakte het project zowel een verkenning als een technische uitdaging."
         ],
         "image": {
           "src": "",
@@ -1086,10 +1030,9 @@ export const projectsData = Object.freeze([
       {
         "id": "hardware-adaptation",
         "layout": "full-text",
-        "title": "De hardware aanpassen",
+        "title": "Het Portproces Verkennen",
         "content": [
-          "Het besturingssysteem laten opstarten was slechts een deel van de uitdaging. We moesten ook de low-levelcomponenten aanpassen die ervoor zorgen dat de hardware van de Fairphone 4 correct functioneert. Dit omvatte het compileren en configureren van de Linux-kernel, het voorbereiden van het initial RAM filesystem (initrd) en het genereren van de benodigde boot- en recovery-images.",
-          "Daarnaast werkten we aan apparaatspecifieke configuraties en middlewarepakketten. Onderdelen zoals audioverwerking, vingerafdrukondersteuning en Android-hardwareinterfaces moesten worden aangepakt om het besturingssysteem bruikbaar te maken. Hiervoor moesten we onderzoeken hoe de bestaande Android-implementatie werkte en de relevante componenten aanpassen voor Sailfish OS."
+          "Een besturingssysteem overzetten naar een nieuw toestel vraagt om inzicht in de manier waarop software met de onderliggende hardware communiceert. We onderzochten de opbouw van Sailfish OS, de vereisten voor een device port en welke bestaande onderdelen we konden aanpassen of hergebruiken. Dit betekende onder andere het bestuderen van bestaande ports, het begrijpen van de wisselwerking tussen software en hardware en het bepalen van een aanpak voor een toestel dat nog niet door Sailfish OS werd ondersteund."
         ],
         "image": {
           "src": "",
@@ -1099,10 +1042,9 @@ export const projectsData = Object.freeze([
       {
         "id": "build-system",
         "layout": "text-image",
-        "title": "Een compleet besturingssysteem bouwen",
+        "title": "Het OS Geschikt Maken voor Nieuwe Hardware",
         "content": [
-          "Voor dit project moesten we een complete cross-compilation- en buildomgeving opzetten. We werkten met twee afzonderlijke ontwikkelomgevingen: de Sailfish OS Platform SDK voor het bouwen van RPM-pakketten en middleware, en de Hardware Adaptation Build SDK voor het compileren van de Android-basis, kernel en andere low-levelcomponenten.",
-          "Deze onderdelen brachten we samen in een reproduceerbaar buildproces. De resulterende pakketten werden samengevoegd tot een Sailfish OS-image dat op de Fairphone 4 geïnstalleerd kon worden. Daarnaast ontwikkelden we een geautomatiseerd flashscript om de installatie te vereenvoudigen en documenteerden we hoe de omgeving opgezet, het systeem gebouwd en verdere aanpassingen uitgevoerd konden worden."
+          "We werkten als team aan het portproces, verdeelden de werkzaamheden en combineerden onze bevindingen en implementaties in één gezamenlijk project. Ons doel was om Sailfish OS werkend te krijgen op de Fairphone 4, waarbij we de uitdagingen aanpakten die komen kijken bij het aanpassen van een besturingssysteem aan een nieuw toestel. Door gebruik te maken van bestaande open-sourceprojecten en onze eigen bijdragen te delen, kon ons project bovendien een startpunt vormen voor verdere ontwikkeling door anderen die de Fairphone 4 willen ondersteunen."
         ],
         "image": {
           "src": "",
@@ -1112,10 +1054,9 @@ export const projectsData = Object.freeze([
       {
         "id": "result",
         "layout": "full-image",
-        "title": "Een werkende Sailfish OS-port",
+        "title": "Terugblik",
         "content": [
-          "Het resultaat was een werkende Sailfish OS-port voor de Fairphone 4, gebaseerd op Sailfish OS 4.5.0.24. Het project bracht de apparaatspecifieke Android-componenten, Linux-kernelaanpassingen, compatibiliteitslagen en Sailfish OS-pakketten samen tot een installeerbaar systeem.",
-          "De port ondersteunde verschillende essentiële telefoonfuncties, waaronder wifi, Bluetooth, GPS, NFC, camera, audio, sensoren, vingerafdrukherkenning en telefonie. Er bleven enkele beperkingen bestaan, zoals problemen met de microfoon bij het oorstuk, het maximale luidsprekervermogen en ondersteuning voor eSIM. Naast de werkende installatie lieten we ook de broncode en builddocumentatie achter die nodig waren voor verdere ontwikkeling en onderhoud."
+          "Dit project gaf mij de kans om aan een uitdaging te werken op het snijvlak van hardware en software, waarbij het begrijpen van een bestaand systeem minstens zo belangrijk was als het schrijven van nieuwe code. Ik maakte kennis met de complexiteit van het porten van besturingssystemen, het werken in een onbekende codebase en samenwerken aan een open-sourceproject. Daarnaast was het bijzonder om te werken aan iets dat niet alleen binnen onze studie bleef, maar mogelijk ook anderen binnen de open-sourcecommunity verder kan helpen."
         ],
         "image": {
           "src": "",
@@ -1303,7 +1244,7 @@ export const projectsData = Object.freeze([
     ],
     "date": "2023 Q3",
     "id": "gomoku",
-    "banner": "/jortdeboer_web/assets/res/projects/banner-gomoku.png",
+    "banner": "/jortdeboer_web/assets/res/projects/banner-gomoku.svg",
     "icon": "dice-six",
     "title": "Go-Moku MCTS-agent",
     "focus": "Kunstmatige Intelligentie & Optimalisatie",
@@ -1377,7 +1318,7 @@ export const projectsData = Object.freeze([
     ],
     "date": "2023 Q2",
     "id": "nrf24l01",
-    "banner": "/jortdeboer_web/assets/res/projects/banner-nrf-arduino.png",
+    "banner": "/jortdeboer_web/assets/res/projects/banner-nrf-arduino.svg",
     "icon": "code",
     "title": "nRF24L01+ Draadloze Module",
     "focus": "Embedded Systems & Hardwarecommunicatie",

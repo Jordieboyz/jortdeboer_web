@@ -109,7 +109,7 @@ export const localTranslations = Object.freeze({
       "project.card.external-heading": "External links",
       "project.card.source-code": "Source code",
       "project.card.external-link": "External link",
-      "project.card.case-label": "Case study & notes",
+      "project.card.case-label": "",
       "btn.show.more": "Read more about this project"
     }
   },
@@ -553,7 +553,7 @@ export const proglangs = Object.freeze([
     "color": "#f97316",
     "icon": "ph ph-browser",
     "glow": "rgba(249, 115, 22, 0.4)",
-    "svg": "/jortdeboer_web/assets/res/logo/html.svg",
+    "svg": "/jortdeboer_web/assets/res/logo/css.svg",
     "complexity": "L3"
   },
   {
@@ -575,6 +575,16 @@ export const proglangs = Object.freeze([
     "glow": "rgba(229, 231, 235, 0.4)",
     "svg": "/jortdeboer_web/assets/res/logo/unity.svg",
     "complexity": "L3"
+  },
+  {
+    "id": "csharp",
+    "title": "CSharp",
+    "subtitle": "Scripting",
+    "color": "#9179E4",
+    "icon": "ph ph-scroll",
+    "glow": "rgba(145, 121, 228, 0.4)",
+    "svg": "/jortdeboer_web/assets/res/logo/csharp.svg",
+    "complexity": "L1"
   },
   {
     "id": "office",
@@ -727,7 +737,7 @@ export const projectsData = Object.freeze([
     "icon": "globe",
     "title": "Personal Portfolio Website",
     "focus": "Web Development & UX Design",
-    "short": "Designed and developed a custom personal portfolio website using HTML, CSS, and JavaScript.",
+    "short": "A personal Portfolio Website designed and developed using HTML, CSS, and JavaScript. With no prior experience in this field, it was certainly a fun and enriching challenge.",
     "relProgLang": [
       "html",
       "css",
@@ -736,24 +746,18 @@ export const projectsData = Object.freeze([
     "case": [
       {
         "id": "overview",
-        "layout": "text-image",
-        "title": "A portfolio that invites exploration",
+        "layout": "full-text",
+        "title": "A Personal Platform",
         "content": [
-          "This is a personal portfolio for exploring my work and interests. Home offers a quick introduction, About tells my story, and Projects lets you browse individual pieces of work and learn how they were made.",
-          "Under the surface, it is a bilingual static website built with HTML, CSS, JavaScript and a small Python build script. The project and profile information is kept in structured data, then assembled into pages that adapt to different screens."
-        ],
-        "image": {
-          "src": "/jortdeboer_web/assets/res/projects/banner-portfolio-website.png",
-          "alt": ""
-        }
+          "This project is my personal portfolio website, designed to bring together information about who I am, my interests, my skills and the projects I have worked on. It serves as a central place to showcase my work, share my development journey and give visitors a better understanding of me as a developer. This website is more than just a collection of projects. It is a representation of my interests, ambitions and things I enjoy creating."
+        ]
       },
       {
         "id": "content-library",
         "layout": "image-text",
-        "title": "One content library",
+        "title": "The Motivation",
         "content": [
-          "Think of the content as a set of labeled drawers: project entries hold titles, summaries, categories, technologies and case-study sections, while separate data files hold profile details and About-page modules. Keeping this information apart from the HTML layouts makes it easier to update.",
-          "The same project data can appear as a short introduction on Home and as a fuller story on Projects, instead of maintaining two copies that can drift apart."
+          "One of the reasons I started this project a couple years ago is to create something of my own while challenging myself to step outside my comfort zone. Building a website without additional tools like a websitebuilder offered an opportunity to learn something new, gain practical experience ad explore a different side of software development. At the same time, I wanted a platform where I could present my projects in a way that reflects my personality and gives them the attention they deserve. Rather then relying on existing templates, I wanted to create something that felt genuine to me and I could explain when asked about it. "
         ],
         "image": {
           "src": "/jortdeboer_web/assets/res/projects/banner-portfolio-website.png",
@@ -763,11 +767,10 @@ export const projectsData = Object.freeze([
       {
         "id": "page-experiences",
         "layout": "full-text",
-        "title": "Three pages, three ways to explore",
+        "title": "The Development Process",
         "content": [
-          "Home is the quick tour. Choose a field such as software or game development to open related projects right there on the page.",
-          "About is arranged like chapters. Scroll or choose a module to explore personal details, interests, technologies and milestones.",
-          "Projects is the full catalogue. Filter the projects, open one that catches your eye, and use its section links to jump through the story. On a phone, the category and project choices become compact menus."
+          "The entire website was built using HTML, CSS and JavaScript. Without relying on external frameworks or third-party libraries (except typed.js for the animated text at the home page). Since I had no prior experiende with web development, I had to learn how these technologies work together, from structuring pages and styling components to implementing interactie functionality. I wanted to understand what was happening behind the scenes instead of relying on abstractions that would do the work for me.",
+          "To keep the website maintainable and avoid duplicating code across multiple pages and languages, I developed a custom build script in Python. This script uses HTML-templates to generate pages from reusable structures, allowing shared elements to remain consistent while still supporting different content and languages. Additionally. parts of the website are generated dynamically using JavaScript, making it easier to manage project information and other content without manually maintining every individual page. Throughout the process, I wrote the code myself, using language models as an educational tool to help me understand unfamiliar concepts, troubleshoot problems and explre possible solitions rahter then simply providing code to copy and paste."
         ],
         "image": {
           "src": "/jortdeboer_web/assets/res/projects/banner-portfolio-website.png",
@@ -786,50 +789,13 @@ export const projectsData = Object.freeze([
       {
         "id": "behind-the-scenes",
         "layout": "full-text",
-        "title": "From information to interactive pages",
+        "title": "Final Thoughts",
         "content": [
-          "Before the site is published, build/build_site.py reads the JSON content and reusable HTML templates, then generates pages and JavaScript data for both English and Dutch. This keeps the two language versions aligned without manually duplicating every page.",
-          "In the browser, JavaScript modules use that data to power category filters, project case studies, About-page modules and navigation. HTML provides the page structure, and CSS styles the layouts for both large and small screens. The diagram brings the journey together."
+          "This turned out to be a much bigger project than I initially expected. Designing, building, and refining a website from scratch takes considerable time, patience, and dedication, but seeing everything come together makes it incredibly rewarding. I learned a great deal, not only about web development, but also about problem-solving, structuring projects, and knowing when to stop refining and consider something good enough. The website will probably never be truly finished, as there will always be something to improve or add. However, learning to recognize when a project has reached a good enough state to move forward is just as valuable as striving for perfection."
         ],
         "image": {
           "src": "/jortdeboer_web/assets/res/portfolio-under-the-hood.svg",
           "alt": "Diagram showing how shared portfolio information flows into the Home, About and Projects pages, and how the build and language versions fit together."
-        }
-      },
-      {
-        "id": "language",
-        "title": "Changing language, keeping your place",
-        "content": [
-          "English and Dutch wording is kept with the information it describes. The build prepares a version of the site for each language, so switching languages opens the corresponding version of the page.",
-          "The language choice is saved in the browser, and the site also saves your reading position during the switch so it can return you to roughly the same place."
-        ],
-        "image": {
-          "src": "/jortdeboer_web/assets/res/projects/banner-portfolio-website.png",
-          "alt": "/jortdeboer_web/assets/res/projects/banner-portfolio-website.png"
-        }
-      },
-      {
-        "id": "design-decisions",
-        "title": "A few important design choices",
-        "content": [
-          "The pages use different layouts because visitors have different goals: a quick overview, a personal introduction, or a closer look at a particular project. Shared information keeps those views connected.",
-          "The layouts also adapt to smaller screens. For example, project filters are easier to use on a phone when they open as a compact selection menu instead of taking up space beside the project list."
-        ],
-        "image": {
-          "src": "/jortdeboer_web/assets/res/projects/banner-portfolio-website.png",
-          "alt": ""
-        }
-      },
-      {
-        "id": "what-i-learned",
-        "title": "What this project taught me",
-        "content": [
-          "A portfolio can be both a showcase and a small, useful product. Organizing the information, making each page easy to explore, and keeping the experience coherent across languages and screen sizes are all part of building it.",
-          "The result is easier to extend: new work can be added to the content library and then shown in the places where it helps visitors most."
-        ],
-        "image": {
-          "src": "/jortdeboer_web/assets/res/projects/banner-portfolio-website.png",
-          "alt": ""
         }
       }
     ],
@@ -851,17 +817,17 @@ export const projectsData = Object.freeze([
     "icon": "castle-turret",
     "title": "Pixel Conquest",
     "focus": "Game Development",
-    "short": "A fast-paced, real-time pixel game built in Unity with C#.",
+    "short": "A 2D real time strategy game developed in Unity with smart agents and custom pixel art. The game resolves around the conquering of tiles using strategic usage of time and resources.",
     "relProgLang": [
       "unity",
-      "c-cpp"
+      "csharp"
     ],
     "case": [
       {
         "id": "overview",
         "layout": "text-image",
-        "title": "A battle for every tile",
-        "content": "Pixel Conquest is a real-time strategy game where the goal is to expand your territory, gather resources and build an army strong enough to defeat your opponents. The battlefield is divided into a hexagonal grid, with each player starting from their own base. From there, every decision matters: which resources to secure, where to send your troops and when to commit to an attack.\\n\\nI developed the game in Unity using C#, building the underlying systems for world generation, resource management, troop control, combat and AI. Players interact directly with the map: selecting troops, moving them to neighbouring tiles, splitting their forces and purchasing reinforcements from their base. The objective is simple, but balancing expansion, defence and aggression is what makes each match a strategic challenge.",
+        "title": "A real time Strategy Game",
+        "content": "Pixel Conquest is a 2D real time strategy game developed as part of a Game Development minor during my exchange semester in Finland. The project was created in a small team using Unity, where we combined our different skills to bring a game idea to life. The game revolves around strategic gameplay, where players take turns making decisions and competing to conquer territory. With its pixel-art style and strategy-focused gameplay, Pixel Conquest became our take on the genre.",
         "image": {
           "src": "/jortdeboer_web/assets/res/projects/banner-pixel-conquest.png",
           "alt": ""
@@ -870,8 +836,8 @@ export const projectsData = Object.freeze([
       {
         "id": "world",
         "layout": "image-text",
-        "title": "Building a living battlefield",
-        "content": "Every match takes place on a procedurally generated hexagonal map. Rather than relying on a fixed level, I built a world-generation system that places player bases, iron deposits, wood resources and other terrain at runtime. The placement logic maintains minimum distances between important locations, helping to prevent players and resources from spawning too close together.\\n\\nThe remaining terrain is generated using Perlin noise, creating a mixture of grassland, mountains and lakes. The map also scales with the configured number of players, supporting matches with two to six participants. I used Unity's Tilemap system to represent the world, while maintaining a separate data structure that tracks the type and position of each tile. This allows the gameplay systems to reason about the world independently of its visual representation.",
+        "title": "The Inspiration Behind the Game",
+        "content": "The idea originated from the different interests and skills within our team. We had a 2D pixel artist who wanted to put their artistic skills to use, while another team member was particularly enthusiastic about turn-based strategy games involving territorial expansion and world domination. Combining these interests gave us the foundation for Pixel Conquest. It was a great opportunity to create something together, with each team member bringing their own ideas and expertise to the project.",
         "image": {
           "src": "/jortdeboer_web/assets/res/projects/banner-pixel-conquest.png",
           "alt": ""
@@ -880,18 +846,32 @@ export const projectsData = Object.freeze([
       {
         "id": "troops",
         "layout": "image-text",
-        "title": "From resources to reinforcements",
-        "content": "Expanding an army requires more than simply producing soldiers. Each player manages two resources: wood and iron. These are generated continuously, with the amount of income depending on the resource tiles under the player's control. Wood is produced at a faster interval than iron, making territory ownership an important part of the game's economy.\\n\\nI implemented a troop system that allows units to be purchased, moved, split into smaller groups and merged with friendly units. Recruiting troops consumes both resources, while battles are resolved by comparing the sizes of opposing groups. A larger force can defeat a smaller one, but loses troops in the process. This creates a direct connection between economic growth and military strength: controlling more resources makes it possible to field larger armies, but those armies still need to be deployed carefully.",
+        "title": "Building the Gameplay Experience",
+        "content": "This project was my first experience working with Unity and C# as a scripting language. I took on a significant part of the game's development, focusing primarily on the gameplay loop and the functionality needed to make the game playable. This involved implementing the core gameplay mechanics, connecting different game systems, and making sure the various interactions worked together as intended. I also created most of the artwork for the menu screens, contributing to the game's overall visual presentation.",
         "image": {
           "src": "/jortdeboer_web/assets/res/projects/banner-pixel-conquest.png",
           "alt": ""
         }
       },
       {
-        "id": "ai",
-        "layout": "full-text",
-        "title": "An opponent with a strategy",
-        "content": "A strategy game needs opponents that do more than simply move towards the player. I developed an AI system built around a state machine, allowing computer-controlled players to switch between four strategic behaviours: farming, expanding, defending and attacking. A state decider evaluates factors such as nearby enemy troops, available resources and territory size to determine which strategy the AI should follow.\\n\\nEach strategy assigns troops to different roles. Some units gather resources, others explore and claim new territory, while dedicated groups defend valuable positions or engage enemy forces. The AI periodically reassesses its strategy, moves its troops and purchases reinforcements. To navigate the hexagonal map, I implemented an A* pathfinding algorithm that calculates routes between tiles.\\n\\nTerritory is not captured instantly. Troops must occupy an adjacent tile while a capture timer counts down, with larger groups capturing faster. The same mechanic applies when attacking enemy territory, including their base. By combining resource management, pathfinding, troop allocation and territory capture, the AI creates an opponent that participates in the same strategic systems as the player."
+        "id": "troop2",
+        "layout": "text-image",
+        "title": "Beyond the Game",
+        "content": "Since this was a group project, we divided responsibilities according to our individual interests and strengths. While I focused on the gameplay systems and menu artwork, another team member was responsible for developing the AI agent that controlled the opposing player. The remaining artistic work, including the game's pixel-art assets, was handled by our team's artist. Bringing these different components together in Unity taught me a lot about how the various aspects of game development depend on one another. It also gave me practical experience working with an unfamiliar engine, integrating different systems, and collaborating on a shared codebase.",
+        "image": {
+          "src": "/jortdeboer_web/assets/res/projects/banner-pixel-conquest.png",
+          "alt": ""
+        }
+      },
+      {
+        "id": "troops",
+        "layout": "image-text",
+        "title": "Building the Gameplay Experience",
+        "content": "Pixel Conquest was a great introduction to the world of game development and gave me the opportunity to explore an entirely new set of tools and technologies. I learned a lot about Unity, C#, gameplay programming, and the different disciplines involved in creating a game. More importantly, I gained an appreciation for how much work goes into turning an initial idea into something playable. Working together with people who had different skills and perspectives made the experience even more valuable. It was a challenging but rewarding project that gave me a solid first impression of game development and sparked my interest in exploring it further.",
+        "image": {
+          "src": "/jortdeboer_web/assets/res/projects/banner-pixel-conquest.png",
+          "alt": ""
+        }
       },
       {
         "id": "iamge",
@@ -921,7 +901,7 @@ export const projectsData = Object.freeze([
     "icon": "grid-four",
     "title": "Grids",
     "focus": "Multiplayer Game Development",
-    "short": "A local multiplayer Unity game with quick minigames.",
+    "short": "A multiplayer minigame collection developed in Unity, where players compete against each other in a variety of challenges. Built from scratch, with a focus on multiplayer gameplay and competitive fun.",
     "relProgLang": [
       "unity",
       "csharp"
@@ -930,11 +910,8 @@ export const projectsData = Object.freeze([
       {
         "id": "overview",
         "layout": "text-image",
-        "title": "A multiplayer challenge built around memory",
-        "content": [
-          "This project is a multiplayer game developed in Unity where players compete in a collection of small challenges. The main implemented game mode is a path-memory challenge: players are shown a randomly generated route through a grid, which they must memorize before it disappears.",
-          "Once the path is hidden, players must navigate their way to the finish using their memory. Every movement matters: stepping outside the correct route sends the player back to the beginning. With a limited amount of time, the challenge combines memory, navigation and quick decision-making."
-        ],
+        "title": "A Competitive Multiplayer Experience",
+        "content": "Grids is a multiplayer minigame project developed in Unity, where players compete against each other in a series of small challenges. The games are built around simple concepts, but require players to think and react quickly to outperform their opponents. Rather than focusing on a single, large game concept, Grids brings together different minigames in one multiplayer experience.",
         "image": {
           "src": "",
           "alt": ""
@@ -943,11 +920,8 @@ export const projectsData = Object.freeze([
       {
         "id": "multiplayer",
         "layout": "image-text",
-        "title": "Building a local multiplayer experience",
-        "content": [
-          "One of the central parts of this project was implementing multiplayer functionality. Using Unity Netcode for GameObjects, I built a host-client networking architecture that allows multiple players to participate in the same game session.",
-          "Players can host a session or discover existing games on their local network. The game uses UDP-based network discovery to broadcast available sessions, allowing other players to find and join without manually entering an IP address. This creates a straightforward way to play together over a local network."
-        ],
+        "title": "The Motivation",
+        "content": "During my Game Development minor, we explored many aspects of making games, but multiplayer development wasn't covered. I was curious about how games allow multiple players to interact with each other in real time and wanted to understand how that worked behind the scenes. I decided to take on this challenge myself by creating a game that would let me explore multiplayer development in Unity while putting my existing game development knowledge into practice.",
         "image": {
           "src": "",
           "alt": ""
@@ -956,11 +930,8 @@ export const projectsData = Object.freeze([
       {
         "id": "lobby-system",
         "layout": "text-image",
-        "title": "A lobby system for coordinating players",
-        "content": [
-          "Before starting a game, players enter a shared lobby where they can see who has joined the session. The lobby keeps track of connected players and their ready status, allowing everyone to prepare before the host starts the game.",
-          "I implemented the communication between host and clients using ServerRpc and ClientRpc calls. This keeps the lobby interface synchronized across connected players, handles connections and disconnections, and ensures that the game only starts once everyone is ready."
-        ],
+        "title": "Exploring Multiplayer Development",
+        "content": "One of the biggest challenges was learning how to connect multiple players and keep their game experiences synchronised. I explored Unity's networking functionality and worked with concepts such as hosts, clients, networked objects and communication between players. I also wanted players to be able to find and join each other's games, so I implemented a local network discovery system that allows players to find available game sessions.",
         "image": {
           "src": "",
           "alt": ""
@@ -969,11 +940,8 @@ export const projectsData = Object.freeze([
       {
         "id": "gameplay-generation",
         "layout": "image-text",
-        "title": "Generating and synchronizing the challenge",
-        "content": [
-          "The path-memory challenge is built around procedural path generation. Rather than using a predefined route, the game generates a path through a tile-based grid using randomized movement and checks to prevent invalid paths and unnecessary intersections.",
-          "In multiplayer sessions, the host generates the route and distributes it through a NetworkList. This ensures that every connected player receives the same challenge. The path is gradually displayed using Unity's Tilemap system, then hidden before the timed gameplay begins. Each player's progress is tracked independently, while the game coordinates when players have completed their attempts."
-        ],
+        "title": "Building the Multiplayer Experience",
+        "content": "I developed the entire project independently, from the individual minigames to the systems that bring the multiplayer experience together. This included creating a lobby system where players can host or join a session, see who has joined and indicate when they are ready to play. Once everyone is ready, the host can start a game and the selected minigame is synchronised across the connected players. I also worked on the underlying player and minigame systems, making sure that player movement, game states and interactions were handled correctly across the different clients. This meant thinking beyond the gameplay itself and making sure that everything worked consistently for everyone connected to the session.",
         "image": {
           "src": "",
           "alt": ""
@@ -982,16 +950,13 @@ export const projectsData = Object.freeze([
       {
         "id": "technical-challenges",
         "layout": "full-text",
-        "title": "Bringing networking and gameplay together",
-        "content": [
-          "One of the more interesting challenges was making gameplay behave consistently across multiple clients. The host is responsible for generating shared game data, while clients receive synchronized information and execute their own gameplay logic. Networked player transforms, shared game state and completion notifications all play a role in keeping the session coordinated.",
-          "I also used ParrelSync to test multiple instances of the game directly from the Unity Editor. This made it possible to simulate several players, test networking behaviour and identify synchronization issues without constantly building separate game executables. The project gave me practical experience with multiplayer architecture, asynchronous gameplay logic, procedural generation and the challenges of developing networked games."
-        ]
+        "title": "Looking Back",
+        "content": "Grids was a particularly valuable project because it pushed me to explore an area of game development that I hadn't worked with before. I learned how multiplayer networking works in Unity and gained practical experience with synchronising gameplay between multiple clients. Developing the entire project on my own also gave me the opportunity to experiment, solve problems independently and build a more complete understanding of how different game systems fit together. It was a challenging experience, but one that taught me a lot and gave me a strong foundation for exploring multiplayer development further."
       }
     ],
     "links": [
       {
-        "site": "Gitlab",
+        "site": "Github",
         "web": "https://github.com/Jordieboyz/GD_TUR_UAS/tree/main/Game%20Development%20Essentials",
         "icon": "github-logo"
       }
@@ -1014,26 +979,7 @@ export const projectsData = Object.freeze([
       "c-cpp"
     ],
     "case": [
-      {
-        "id": "overview",
-        "title": "Overview",
-        "content": "Overview"
-      },
-      {
-        "id": "hardware",
-        "title": "Bringing up the hardware",
-        "content": "Bringing up the hardware"
-      },
-      {
-        "id": "controls",
-        "title": "Reading the controls",
-        "content": "Reading the controls"
-      },
-      {
-        "id": "FPS",
-        "title": "Staying at 60 FPS",
-        "content": "Staying at 60 FPS"
-      }
+      "No content found."
     ],
     "links": [
       {}
@@ -1045,12 +991,12 @@ export const projectsData = Object.freeze([
     ],
     "date": "2024 Q2",
     "id": "sailfishos",
-    "banner": "/jortdeboer_web/assets/res/projects/banner-sfos-fp4.png",
+    "banner": "/jortdeboer_web/assets/res/projects/banner.png",
     "icon": "device-mobile",
-    "title": "SailfishOS on Fairphone 4",
+    "title": "SailfishOS port for the Fairphone 4",
     "focus": "Mobile OS Porting & Open Source Contribution",
     "images": [],
-    "short": "Developed a SailfishOS port for Fairphone 4.",
+    "short": "Porting Sailfish OS to the Fairphone 4 for the first time. An open-source team project focused on operating system development, hardware compatibility and Linux-based mobile software.",
     "relProgLang": [
       "bash",
       "py",
@@ -1062,8 +1008,7 @@ export const projectsData = Object.freeze([
         "layout": "text-image",
         "title": "Bringing Sailfish OS to the Fairphone 4",
         "content": [
-          "The goal of this project was to port Sailfish OS to the Fairphone 4, making it possible to run an alternative, privacy-focused mobile operating system on the device. At the time, this was largely unexplored territory, and there was no established Sailfish OS installation for the Fairphone 4 that users could simply install.",
-          "Working as part of a student development team, we had to adapt the operating system to the Fairphone's specific hardware. This involved much more than installing an existing operating system: we needed to build the foundations that would allow Sailfish OS to communicate with the phone's hardware and function as a complete mobile operating system."
+          "This project focused on bringing Sailfish OS to the Fairphone 4, a device that had not previously been supported by the operating system. Working in a team, we set out to make an alternative mobile operating system run on new hardware. As an open-source project developed as part of my studies, it gave us the opportunity to explore mobile operating systems at a deeper level and work on a challenge that had not been tackled before."
         ],
         "image": {
           "src": "",
@@ -1073,10 +1018,9 @@ export const projectsData = Object.freeze([
       {
         "id": "architecture",
         "layout": "image-text",
-        "title": "Bridging Two Operating Systems",
+        "title": "The Motivation",
         "content": [
-          "One of the biggest challenges was that Sailfish OS and Android use different approaches to interacting with hardware. Instead of developing every hardware driver from scratch, we used LineageOS 18.1 as the Android base. This provided the device-specific drivers and hardware components required by the Fairphone 4.",
-          "To connect these components to Sailfish OS, we used libhybris, a compatibility layer that allows Linux-based systems to make use of Android libraries and hardware drivers. This created the foundation for running Sailfish OS on top of the Fairphone's existing Android hardware support."
+          "The goal was to expand the possibilities of the Fairphone 4 by introducing support for Sailfish OS. Since there was no existing port for this device, we couldn't simply rely on an established implementation. We had to investigate how the operating system could be adapted to the hardware and what was needed to get it running. This made the project both an exploration and a development challenge."
         ],
         "image": {
           "src": "",
@@ -1086,10 +1030,9 @@ export const projectsData = Object.freeze([
       {
         "id": "hardware-adaptation",
         "layout": "full-text",
-        "title": "Adapting the Hardware",
+        "title": "Exploring the Porting Process",
         "content": [
-          "Getting the operating system to boot was only part of the challenge. We also had to adapt the low-level components responsible for making the Fairphone 4's hardware work correctly. This included building and configuring the Linux kernel, preparing the initial RAM filesystem (initrd), and generating the boot and recovery images required by the device.",
-          "We also worked on device-specific configuration and middleware packages. Components such as audio handling, fingerprint support and Android hardware interfaces needed attention to make the operating system usable beyond simply reaching the home screen. This required investigating how the existing Android implementation worked and adapting the relevant components for Sailfish OS."
+          "Porting an operating system to a new device requires understanding how the software interacts with the underlying hardware. We explored the structure of Sailfish OS, the requirements for a device port and how existing components could be adapted or reused. This involved researching existing ports, understanding the relationship between software and hardware, and figuring out how to approach a device that had no previous Sailfish OS support."
         ],
         "image": {
           "src": "",
@@ -1099,10 +1042,9 @@ export const projectsData = Object.freeze([
       {
         "id": "build-system",
         "layout": "text-image",
-        "title": "Building an Entire Operating System",
+        "title": "BBringing the OS to New Hardware",
         "content": [
-          "The project required setting up a complete cross-compilation and build environment. We worked with two separate development environments: the Sailfish OS Platform SDK for building RPM packages and middleware, and the Hardware Adaptation Build SDK for compiling the Android base, kernel and other low-level components.",
-          "We brought these pieces together through a reproducible build process. The resulting packages were assembled into a Sailfish OS image, which could then be installed on the Fairphone 4. We also developed an automated flashing script to simplify the installation process, alongside documentation explaining how to configure the environment, build the system and make further changes."
+          "Working as a team, we tackled the porting process together, dividing the work and combining our findings and implementations into a shared project. We worked towards getting Sailfish OS running on the Fairphone 4, addressing the challenges of adapting an operating system to a new device. By building on open-source resources and sharing our work, the project could also serve as a starting point for further development by others interested in supporting the Fairphone 4."
         ],
         "image": {
           "src": "",
@@ -1114,8 +1056,7 @@ export const projectsData = Object.freeze([
         "layout": "full-image",
         "title": "A Working Sailfish OS Port",
         "content": [
-          "The result was a working Sailfish OS port for the Fairphone 4, based on Sailfish OS 4.5.0.24. The project brought together the device-specific Android components, Linux kernel adaptations, compatibility layers and Sailfish OS packages into an installable system.",
-          "The port supported a range of essential phone functions, including Wi-Fi, Bluetooth, GPS, NFC, camera, audio, sensors, fingerprint recognition and telephony. Some limitations remained, such as issues with the earpiece microphone, speaker power handling and eSIM support. Beyond the working installation itself, we left behind the source repositories and build documentation needed for further development and maintenance."
+          "This project gave me the opportunity to work on a challenge close to the hardware-software boundary, where understanding an existing system is just as important as writing new code. It introduced me to the complexities of operating system porting, working with an unfamiliar codebase and collaborating on an open-source project. More importantly, it gave me experience contributing to something that could extend beyond the scope of our college project and potentially help others in the open-source community."
         ],
         "image": {
           "src": "",
@@ -1303,7 +1244,7 @@ export const projectsData = Object.freeze([
     ],
     "date": "2023 Q3",
     "id": "gomoku",
-    "banner": "/jortdeboer_web/assets/res/projects/banner-gomoku.png",
+    "banner": "/jortdeboer_web/assets/res/projects/banner-gomoku.svg",
     "icon": "dice-six",
     "title": "Go-Moku MCTS Agent",
     "focus": "Artificial Intelligence & Optimization",
@@ -1377,7 +1318,7 @@ export const projectsData = Object.freeze([
     ],
     "date": "2023 Q2",
     "id": "nrf24l01",
-    "banner": "/jortdeboer_web/assets/res/projects/banner-nrf-arduino.png",
+    "banner": "/jortdeboer_web/assets/res/projects/banner-nrf-arduino.svg",
     "icon": "code",
     "title": "nRF24L01+ Wireless Module",
     "focus": "Embedded Systems & Hardware Communication",
