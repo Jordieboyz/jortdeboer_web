@@ -188,6 +188,22 @@
           "en": "Ongoing",
           "nl": "Lopend"
         },
+        "project.case.placeholder.title": {
+          "en": "The project details are on their way",
+          "nl": "De projectdetails komen eraan"
+        },
+        "project.case.placeholder.status": {
+          "en": "No details yet",
+          "nl": "Nog geen details"
+        },
+        "project.case.placeholder.stamp": {
+          "en": "Coming soon",
+          "nl": "Binnenkort"
+        },
+        "project.case.placeholder.message": {
+          "en": "The full project story isn't available yet. I'm working on it and will add it here soon.",
+          "nl": "Het volledige projectverhaal is nog niet beschikbaar. Ik werk eraan en voeg het binnenkort hier toe."
+        },
         "project.card.stack-heading" : {
           "en" : "Relevant stack",
           "nl" : "Relevante stack"
@@ -209,8 +225,8 @@
           "nl" : "Externe link"
         },
         "project.card.case-label" : {
-          "en" : "Case study & notes",
-          "nl" : "Projectverhaal & notities"
+          "en" : "",
+          "nl" : ""
         },
         "btn.show.more" : { 
           "en" : "Read more about this project",

@@ -848,11 +848,31 @@ export class ProjectCaseRenderer extends BaseRenderer {
       )?.title ?? id)
       .filter(Boolean);
     const isCompleted = Boolean(this.data.date);
+    const descriptionComplete = this.data.descriptionComplete !== false;
     const metaItem = (label, value, className = '') => div(`case-meta-item ${className}`.trim(), [
       span('case-meta-label', translations(label, 'projects')),
       span('case-meta-value', value)
     ]);
+    const renderCaseSections = () => this.data.case.map(c => {
+      const sectionContent = Array.isArray(c.content)
+        ? c.content.map(paragraph => p('section-text', paragraph))
+        : [p('section-text', c.content)];
 
+      const sectionImage = c.image
+        ? figure('case-image', [
+          img('', [], { src: c.image.src, alt: c.image.alt }),
+        ]) : '';
+
+      const caseSection = section('cs', [
+        h2('section-title', c.title),
+        div(c.layout, [
+          div('', sectionContent),
+          sectionImage
+        ]),
+      ]);
+      caseSection.id = c.id;
+      return caseSection;
+    });
     return div('project-case-content', [
       div('cs-head', [
         div('card-image-container case-header-banner',
@@ -875,27 +895,33 @@ export class ProjectCaseRenderer extends BaseRenderer {
           ])
         ]),
       ]),
-      this.data.case.map(c => {
-        const sectionContent = Array.isArray(c.content)
-          ? c.content.map(paragraph => p('section-text', paragraph))
-          : [p('section-text', c.content)];
-
-        const sectionImage = c.image ? 
-          figure('case-image', [
-            img('', [], { src: c.image.src, alt: c.image.alt }),
-          ]) : "";
-        
-        const caseSection = section('cs', [
-          h2('section-title', c.title),
-          div(c.layout, 
-            [ div("", sectionContent), 
-              sectionImage
-            ]
-          ),
-        ]);
-        caseSection.id = c.id;
-        return caseSection;
-      })
+      descriptionComplete ? renderCaseSections() : section('case-coming-soon', [
+        div('case-coming-soon-copy', [
+          span('case-coming-soon-label', [
+            span('case-coming-soon-dot'),
+            translations('project.case.placeholder.status', 'projects'),
+            span('case-coming-soon-wait', [
+              span('case-coming-soon-wait-dot'),
+              span('case-coming-soon-wait-dot'),
+              span('case-coming-soon-wait-dot')
+            ], { 'aria-hidden': 'true' })
+          ]),
+          h2('case-coming-soon-title', translations('project.case.placeholder.title', 'projects')),
+          p('case-coming-soon-message', translations('project.case.placeholder.message', 'projects'))
+        ]),
+        div('case-coming-soon-art', [
+          div('case-coming-soon-sheet case-coming-soon-sheet-back'),
+          div('case-coming-soon-sheet case-coming-soon-sheet-middle'),
+          div('case-coming-soon-sheet case-coming-soon-sheet-front', [
+            ph_icon('article', 'case-coming-soon-art-icon'),
+            span('case-coming-soon-art-rule'),
+            span('case-coming-soon-art-rule is-short'),
+            span('case-coming-soon-stamp',
+              translations('project.case.placeholder.stamp', 'projects')
+            )
+          ])
+        ], { 'aria-hidden': 'true' })
+      ])
     ])
   }
 }

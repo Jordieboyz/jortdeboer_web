@@ -175,6 +175,8 @@
     grid-template-columns: 310px minmax(0, 1fr);
     gap: 24px;
     align-items: start;
+    min-height: 550px;
+
   
     .tree-sidebar {
       display: flex;
