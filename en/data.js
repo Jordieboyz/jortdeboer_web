@@ -104,6 +104,10 @@ export const localTranslations = Object.freeze({
       "case.meta.category": "Category",
       "case.meta.tech-stack": "Tech stack",
       "case.meta.ongoing": "Ongoing",
+      "project.case.placeholder.title": "The project details are on their way",
+      "project.case.placeholder.status": "No details yet",
+      "project.case.placeholder.stamp": "Coming soon",
+      "project.case.placeholder.message": "The full project story isn't available yet. I'm working on it and will add it here soon.",
       "project.card.stack-heading": "Relevant stack",
       "project.card.source-heading": "Source code",
       "project.card.external-heading": "External links",
@@ -644,6 +648,7 @@ export const projectsData = Object.freeze([
     ],
     "date": "",
     "id": "space-invaders",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner-space-invaders.jpg",
     "icon": "flying-saucer",
     "title": "Bare-Metal Space Invaders",
@@ -733,6 +738,7 @@ export const projectsData = Object.freeze([
     ],
     "date": "2025 Q2",
     "id": "portfolio-website",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner-portfolio-website.png",
     "icon": "globe",
     "title": "Personal Portfolio Website",
@@ -813,6 +819,7 @@ export const projectsData = Object.freeze([
     ],
     "date": "2024 Q4",
     "id": "pixel-conquest",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner-pixel-conquest.png",
     "icon": "castle-turret",
     "title": "Pixel Conquest",
@@ -897,6 +904,7 @@ export const projectsData = Object.freeze([
     ],
     "date": "2024 Q4",
     "id": "grids",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner-grids.png",
     "icon": "grid-four",
     "title": "Grids",
@@ -968,6 +976,7 @@ export const projectsData = Object.freeze([
     ],
     "date": "2023 Q4",
     "id": "nas",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/truenas.png",
     "icon": "download",
     "title": "DIY Network Attached Storage",
@@ -991,6 +1000,7 @@ export const projectsData = Object.freeze([
     ],
     "date": "2024 Q2",
     "id": "sailfishos",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner.png",
     "icon": "device-mobile",
     "title": "SailfishOS port for the Fairphone 4",
@@ -1078,11 +1088,12 @@ export const projectsData = Object.freeze([
     ],
     "date": "2024 Q1",
     "id": "symbolic",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner-symbolic.png",
     "icon": "code",
     "title": "Symbolic: A Custom Turing-Complete Language",
     "focus": "Language Design & Compiler Construction",
-    "short": "Built a custom Turing-complete language.",
+    "short": "Symbolic is a custom programming language created for educational purposes. This project focuses on developing a custom interpreter and writing (and running) unit tests that can be executed on an Arduino..",
     "relProgLang": [
       "c-cpp",
       "asm",
@@ -1092,11 +1103,8 @@ export const projectsData = Object.freeze([
       {
         "id": "overview",
         "layout": "text-image",
-        "title": "Designing a Programming Language from Scratch",
-        "content": [
-          "As part of the Advanced Technical Programming course, I developed my own programming language called Symbolic. The goal was to explore the principles behind programming languages and functional programming by designing a language with its own syntax, interpreter and compiler.",
-          "Rather than relying on an existing language or framework, I built the core components myself. Symbolic was designed to be Turing-complete, supporting variables, mathematical operations, conditional statements, loops and functions. This made it possible to write programs that could perform general computations."
-        ],
+        "title": "Designing My Own Programming Language",
+        "content": "For this Advanced Technical Programming (ATP) assignment, the goal was to create our own programming language and make it Turing-complete. Rather than building something that simply performed calculations, I wanted to create a language with its own syntax, rules and execution logic. I named my language Symbolic, using a collection of symbols to represent operations, control flow and function definitions. The project eventually grew into both an interpreter and a compiler-based implementation, allowing me to explore how programming languages are executed in different ways.",
         "image": {
           "src": "",
           "alt": "Symbolic programming language source code"
@@ -1105,11 +1113,8 @@ export const projectsData = Object.freeze([
       {
         "id": "language-design",
         "layout": "image-text",
-        "title": "Creating Symbolic",
-        "content": [
-          "Symbolic has its own compact syntax for expressing instructions. I designed the language around a set of custom symbols for assignments, arithmetic operations, comparisons, function declarations, return values and output. These building blocks allow programs to express more complex behaviour through combinations of simple instructions.",
-          "The language supports function calls, conditional execution and loops, making it Turing-complete. Functions can also return values and call other functions, allowing more complex operations to be built from smaller pieces. Designing these rules required careful consideration of how individual instructions should be interpreted and executed."
-        ],
+        "title": "The Motivation",
+        "content": "The assignment challenged us to look beyond using existing programming languages and understand what actually happens when code is executed. I chose Python for the interpreter because it allowed me to focus on the language's logic and structure, while using C++ for the unit-testing framework. I wanted to understand the entire process myself, from defining the syntax of a language to executing instructions and verifying that they behaved as expected.",
         "image": {
           "src": "",
           "alt": "Examples of Symbolic syntax and language operators"
@@ -1119,10 +1124,7 @@ export const projectsData = Object.freeze([
         "id": "interpreter",
         "layout": "full-text",
         "title": "Building the Interpreter",
-        "content": [
-          "To execute programs written in Symbolic, I created an interpreter in Python. The execution pipeline starts with a lexer, which converts the source code into tokens. A parser then turns those tokens into structured statements and scopes that represent the program's logic.",
-          "The interpreter executes these structures by maintaining program state, handling variables, evaluating expressions and managing function calls. It also supports conditional statements and repeated execution through loops. I implemented much of this logic in a functional style, using functions to transform and evaluate program state. This project gave me practical experience with language parsing, execution models, recursion and higher-order functions such as map, filter and reduce."
-        ],
+        "content": "I developed the interpreter in Python, implementing the different stages needed to turn Symbolic source code into executable instructions. This included a lexer to recognize symbols and variables, a parser to organize tokens into statements and scopes, and an execution system to evaluate the resulting structures. The language supports variables, arithmetic operations, conditional statements, loops, functions and return values. By combining these features, Symbolic is capable of Turing-complete computation.",
         "image": {
           "src": "",
           "alt": "Interpreter implementation showing lexer, parser and execution logic"
@@ -1131,11 +1133,8 @@ export const projectsData = Object.freeze([
       {
         "id": "compiler",
         "layout": "text-image",
-        "title": "From Symbolic to Machine Instructions",
-        "content": [
-          "Alongside the interpreter, I developed a compiler pipeline that translates Symbolic programs into assembly code. The process takes test programs, tokenizes and parses their instructions, and generates assembly files that can be compiled for the target hardware.",
-          "This created a bridge between a high-level language of my own design and the low-level instructions executed by a microcontroller. I also built the surrounding build process using Makefiles and the ARM GCC toolchain, bringing together code generation, assembly, linking and binary generation."
-        ],
+        "title": "Compiling and Testing on Hardware",
+        "content": "Alongside the interpreter, I developed a compiler pipeline and a unit-testing framework to test Symbolic on an Arduino Due. Using C++, I created a system that generates test programs from templates. These tests are then processed by Python scripts, which translate them into assembly code for the target hardware. The resulting programs are compiled, flashed to the Arduino Due and executed, allowing the test results to be reported back. This connected the language I designed to an actual embedded platform, while also giving me a way to verify its functionality beyond running it on a computer.",
         "image": {
           "src": "",
           "alt": "Generated assembly code and compiler build pipeline"
@@ -1144,12 +1143,8 @@ export const projectsData = Object.freeze([
       {
         "id": "embedded-testing",
         "layout": "full-image",
-        "title": "Testing on Real Hardware",
-        "content": [
-          "To verify that the generated assembly behaved correctly, I developed a unit-testing system that runs on an Arduino Due. C++ test templates are used to generate individual test programs, which are then translated into assembly and compiled for the board.",
-          "On the Arduino, the generated routines are executed and their results are compared against reference implementations written in C++. I also implemented a small UART driver to communicate test results over serial, alongside a timer-based delay mechanism to coordinate the output. The build process automates generating the tests, compiling the code, flashing the Arduino and reporting which tests passed or failed.",
-          "This brought the entire project together: a custom programming language, an interpreter, a compiler and an embedded testing environment. It was a practical exercise in connecting high-level software design with low-level programming and real hardware."
-        ],
+        "title": "Looking Back",
+        "content": "This project gave me a deeper understanding of how programming languages work beneath the surface. Designing my own syntax, building a lexer and parser, managing program state and implementing execution logic helped me understand concepts that I normally take for granted when writing code. Combining Python, C++, compiler tooling and embedded hardware also made the project particularly valuable, as it brought together software design, testing and low-level development in one assignment.",
         "image": {
           "src": "",
           "alt": "Arduino Due running the generated assembly unit tests"
@@ -1170,11 +1165,12 @@ export const projectsData = Object.freeze([
     ],
     "date": "2023 Q1",
     "id": "super-hotline",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner-hotline.png",
     "icon": "joystick",
     "title": "Super Hotline",
     "focus": "Single Player Top-down Shooter Game",
-    "short": "A fast-paced action game in C++.",
+    "short": "Super Hotline is a single-player, top-down shooter developed in C++ using SFML. This fast-paced shooter features gameplay elements inspired by professionally developed games such as SUPERHOT and Hotline Miami.",
     "relProgLang": [
       "c-cpp"
     ],
@@ -1244,11 +1240,12 @@ export const projectsData = Object.freeze([
     ],
     "date": "2023 Q3",
     "id": "gomoku",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner-gomoku.svg",
     "icon": "dice-six",
     "title": "Go-Moku MCTS Agent",
     "focus": "Artificial Intelligence & Optimization",
-    "short": "Built a Go-Moku AI using MCTS.",
+    "short": "Go(moku) is a board game played with black and white stones, where the objective is to get five stones in a row to win. This project involves developing a \"smart\" agent that plays the game using Monte Carlo Tree Search (MCTS).",
     "relProgLang": [
       "py"
     ],
@@ -1318,11 +1315,12 @@ export const projectsData = Object.freeze([
     ],
     "date": "2023 Q2",
     "id": "nrf24l01",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner-nrf-arduino.svg",
     "icon": "code",
     "title": "nRF24L01+ Wireless Module",
     "focus": "Embedded Systems & Hardware Communication",
-    "short": "Custom driver for wireless module.",
+    "short": "The nRF24L01+ is a wireless communication module. I developed a driver for this module using HWLIB (an educational hardware abstraction library) and used it to build a remote-controlled (RC) car.",
     "relProgLang": [
       "c-cpp",
       "asm"

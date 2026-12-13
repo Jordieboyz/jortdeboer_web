@@ -320,6 +320,9 @@ function showCase(id) {
   const nextButton = projectCase.querySelector('.next-btn');
   const paragraphMenu = projectCase.querySelector('.case-paragraph-menu');
   const menuList = paragraphMenu.querySelector('.case-paragraph-menu-list');
+  const descriptionComplete = currentProject.descriptionComplete !== false;
+  projectCase.querySelector('.current-paragraph').hidden = !descriptionComplete;
+  projectCase.querySelector('.case-control').hidden = !descriptionComplete;
   const setParagraphMenuOpen = isOpen => {
     paragraphMenu.hidden = !isOpen;
     browseButton.setAttribute('aria-expanded', String(isOpen));

@@ -899,6 +899,211 @@
   background: currentColor;
 }
 
+.case-coming-soon {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(12rem, .8fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 5rem);
+  width: min(100% - clamp(2rem, 9vw, 5rem), 56rem);
+  box-sizing: border-box;
+  margin: clamp(2.5rem, 6vw, 4rem) auto;
+  padding: clamp(1.5rem, 4vw, 2.25rem) 0;
+}
+
+.case-coming-soon-copy {
+  display: grid;
+  justify-items: start;
+  gap: .65rem;
+}
+
+.case-coming-soon-art {
+  position: relative;
+  justify-self: center;
+  width: 17rem;
+  height: 15rem;
+  animation: case-coming-soon-float 6s ease-in-out infinite;
+}
+
+.case-coming-soon-sheet {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  width: 9.5rem;
+  height: 11.5rem;
+  box-sizing: border-box;
+  padding: 1.2rem;
+  border: 1px solid #d5c4a6;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #f5eddf, #e9dcc5);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .24);
+}
+
+.case-coming-soon-sheet-back {
+  top: 1rem;
+  left: 2rem;
+  opacity: .58;
+  transform: rotate(-15deg);
+}
+
+.case-coming-soon-sheet-middle {
+  top: .5rem;
+  left: 4.5rem;
+  opacity: .78;
+  transform: rotate(12deg);
+}
+
+.case-coming-soon-sheet-front {
+  top: 1rem;
+  left: 3.5rem;
+  justify-content: center;
+  border-color: #c99a5c;
+  background: linear-gradient(
+    145deg,
+    #fff9ec,
+    #f0e2ca 82%
+  );
+  transform: rotate(-3deg);
+}
+
+.case-coming-soon-art-icon {
+  margin-bottom: .35rem;
+  color: #a85f2b;
+  font-size: 1.8rem;
+}
+
+.case-coming-soon-art-rule {
+  width: 100%;
+  height: .32rem;
+  border-radius: 999px;
+  background: rgba(45, 54, 65, .18);
+}
+
+.case-coming-soon-art-rule.is-short {
+  width: 64%;
+}
+
+.case-coming-soon-stamp {
+  align-self: center;
+  margin-top: auto;
+  padding: .3rem .55rem;
+  border: 1px solid #cf7c70;
+  border-radius: 5px;
+  background: #f5e1dc;
+  color: #a63f36;
+  font-size: .6rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+}
+
+.case-coming-soon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .1rem;
+  color: #ff887d;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.case-coming-soon-dot {
+  width: .38rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f8756a;
+  box-shadow: 0 0 10px rgba(248, 117, 106, .48);
+}
+
+.case-coming-soon-wait {
+  display: inline-flex;
+  align-items: center;
+  gap: .22rem;
+  margin-left: .1rem;
+}
+
+.case-coming-soon-wait-dot {
+  width: .2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  animation: case-coming-soon-pulse 1.2s ease-in-out infinite;
+}
+
+.case-coming-soon-wait-dot:nth-child(2) {
+  animation-delay: .15s;
+}
+
+.case-coming-soon-wait-dot:nth-child(3) {
+  animation-delay: .3s;
+}
+
+.case-coming-soon-title {
+  margin: 0;
+  font: 700 clamp(1.35rem, 3vw, 1.8rem)/1.2 'Chakra Petch', system-ui, sans-serif;
+}
+
+.case-coming-soon-message {
+  max-width: 42rem;
+  margin: 0;
+  color: var(--color-gray-400);
+  font-size: .9rem;
+  line-height: 1.65;
+}
+
+@keyframes case-coming-soon-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes case-coming-soon-pulse {
+  0%, 60%, 100% { opacity: .35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-coming-soon-art {
+    animation: none;
+  }
+
+  .case-coming-soon-wait-dot {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .case-coming-soon {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    width: calc(100% - 1rem);
+    margin: 2rem auto;
+  }
+
+  .case-coming-soon-art {
+    width: 13rem;
+    height: 11rem;
+    margin-top: .5rem;
+  }
+
+  .case-coming-soon-sheet {
+    width: 7.5rem;
+    height: 9.2rem;
+    padding: 1rem;
+  }
+
+  .case-coming-soon-sheet-middle {
+    left: 3.5rem;
+  }
+
+  .case-coming-soon-sheet-front {
+    left: 2.75rem;
+  }
+}
+
 @media (max-width: 1100px) {
   .case-header-meta {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1575,6 +1780,10 @@
 }
 
 .current-paragraph[hidden] {
+  display: none;
+}
+
+.case-control[hidden] {
   display: none;
 }
 

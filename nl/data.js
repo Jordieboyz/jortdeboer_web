@@ -104,6 +104,10 @@ export const localTranslations = Object.freeze({
       "case.meta.category": "Categorie",
       "case.meta.tech-stack": "Technologieën",
       "case.meta.ongoing": "Lopend",
+      "project.case.placeholder.title": "De projectdetails komen eraan",
+      "project.case.placeholder.status": "Nog geen details",
+      "project.case.placeholder.stamp": "Binnenkort",
+      "project.case.placeholder.message": "Het volledige projectverhaal is nog niet beschikbaar. Ik werk eraan en voeg het binnenkort hier toe.",
       "project.card.stack-heading": "Relevante stack",
       "project.card.source-heading": "Broncode",
       "project.card.external-heading": "Externe links",
@@ -644,6 +648,7 @@ export const projectsData = Object.freeze([
     ],
     "date": "",
     "id": "space-invaders",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner-space-invaders.jpg",
     "icon": "flying-saucer",
     "title": "Bare-Metal Space Invaders",
@@ -733,6 +738,7 @@ export const projectsData = Object.freeze([
     ],
     "date": "2025 Q2",
     "id": "portfolio-website",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner-portfolio-website.png",
     "icon": "globe",
     "title": "Persoonlijke Portfolio Website",
@@ -813,6 +819,7 @@ export const projectsData = Object.freeze([
     ],
     "date": "2024 Q4",
     "id": "pixel-conquest",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner-pixel-conquest.png",
     "icon": "castle-turret",
     "title": "Pixel Conquest",
@@ -897,6 +904,7 @@ export const projectsData = Object.freeze([
     ],
     "date": "2024 Q4",
     "id": "grids",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner-grids.png",
     "icon": "grid-four",
     "title": "Grids",
@@ -968,6 +976,7 @@ export const projectsData = Object.freeze([
     ],
     "date": "2023 Q4",
     "id": "nas",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/truenas.png",
     "icon": "download",
     "title": "DIY Network Attached Storage",
@@ -991,6 +1000,7 @@ export const projectsData = Object.freeze([
     ],
     "date": "2024 Q2",
     "id": "sailfishos",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner.png",
     "icon": "device-mobile",
     "title": "SailfishOS port voor de Fairphone 4",
@@ -1078,11 +1088,12 @@ export const projectsData = Object.freeze([
     ],
     "date": "2024 Q1",
     "id": "symbolic",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner-symbolic.png",
     "icon": "code",
     "title": "Symbolic: Een Custom Turing-Complete Programmeertaal",
     "focus": "Taalontwerp & Compilerbouw",
-    "short": "Een custom Turing-complete programmeertaal gebouwd.",
+    "short": "Symbolic is een zelfontwikkelde programmeertaal voor educatieve doeleinden. Dit project richt zich op het ontwikkelen van een eigen interpreter en het schrijven (en uitvoeren) van unit tests die op een Arduino kunnen worden uitgevoerd.",
     "relProgLang": [
       "c-cpp",
       "asm",
@@ -1092,11 +1103,8 @@ export const projectsData = Object.freeze([
       {
         "id": "overview",
         "layout": "text-image",
-        "title": "Een Programmeertaal Ontwerpen vanaf Nul",
-        "content": [
-          "Voor het vak Advanced Technical Programming heb ik mijn eigen programmeertaal ontwikkeld: Symbolic. Het doel was om de principes achter programmeertalen en functioneel programmeren te onderzoeken door een taal te ontwerpen met een eigen syntax, interpreter en compiler.",
-          "In plaats van gebruik te maken van een bestaande taal of framework, heb ik de belangrijkste onderdelen zelf gebouwd. Symbolic is ontworpen als een Turing-complete programmeertaal, met ondersteuning voor variabelen, wiskundige bewerkingen, conditionele statements, loops en functies. Hierdoor is het mogelijk om programma's te schrijven die algemene berekeningen uitvoeren."
-        ],
+        "title": "Mijn Eigen Programmeertaal Ontwerpen",
+        "content": "Voor de opdracht Advanced Technical Programming (ATP) was het de bedoeling om een eigen programmeertaal te ontwikkelen die Turing-compleet is. In plaats van een taal te bouwen die alleen berekeningen uitvoert, wilde ik een taal met een eigen syntax, regels en uitvoeringslogica ontwerpen. Ik noemde mijn taal Symbolic, waarbij verschillende symbolen worden gebruikt voor bewerkingen, programmastructuur en functies. Het project groeide uiteindelijk uit tot zowel een interpreter als een compiler, waardoor ik kon onderzoeken hoe programmeertalen op verschillende manieren worden uitgevoerd.",
         "image": {
           "src": "",
           "alt": "Broncode geschreven in de programmeertaal Symbolic"
@@ -1105,11 +1113,8 @@ export const projectsData = Object.freeze([
       {
         "id": "language-design",
         "layout": "image-text",
-        "title": "De Ontwikkeling van Symbolic",
-        "content": [
-          "Symbolic heeft een eigen compacte syntax om instructies uit te drukken. Ik heb de taal opgebouwd rond een verzameling eigen symbolen voor toewijzingen, rekenkundige bewerkingen, vergelijkingen, functiedeclaraties, returnwaarden en uitvoer. Met deze bouwstenen kunnen complexere programma's worden samengesteld uit eenvoudige instructies.",
-          "De taal ondersteunt functieaanroepen, conditionele uitvoering en loops, waardoor deze Turing-complete is. Functies kunnen bovendien waarden teruggeven en andere functies aanroepen. Het ontwerpen van deze regels vereiste een zorgvuldige afweging van hoe afzonderlijke instructies geïnterpreteerd en uitgevoerd moeten worden."
-        ],
+        "title": "De Motivatie",
+        "content": "De opdracht daagde ons uit om verder te kijken dan het gebruik van bestaande programmeertalen en te begrijpen wat er daadwerkelijk gebeurt wanneer code wordt uitgevoerd. Ik koos Python voor de interpreter, omdat ik hiermee de logica en structuur van de taal goed kon uitwerken. Voor het unit-testingframework gebruikte ik C++. Ik wilde het hele proces zelf begrijpen en uitwerken: van het definiëren van de syntax tot het uitvoeren van instructies en het controleren of deze correct werken.",
         "image": {
           "src": "",
           "alt": "Voorbeelden van de syntax en operatoren van Symbolic"
@@ -1119,10 +1124,7 @@ export const projectsData = Object.freeze([
         "id": "interpreter",
         "layout": "full-text",
         "title": "De Interpreter Bouwen",
-        "content": [
-          "Om programma's geschreven in Symbolic uit te voeren, heb ik een interpreter in Python ontwikkeld. Het uitvoeringsproces begint met een lexer, die de broncode omzet naar tokens. Vervolgens zet een parser deze tokens om naar gestructureerde statements en scopes die de logica van het programma vertegenwoordigen.",
-          "De interpreter voert deze structuren uit door de programmastatus bij te houden, variabelen te beheren, expressies te evalueren en functieaanroepen af te handelen. Ook conditionele statements en herhaling via loops worden ondersteund. Een groot deel van deze logica heb ik in een functionele stijl geïmplementeerd, waarbij functies de programmastatus transformeren en evalueren. Dit project gaf mij praktische ervaring met parsing, execution models, recursie en higher-order functions zoals map, filter en reduce."
-        ],
+        "content": "Ik ontwikkelde de interpreter in Python en implementeerde de verschillende stappen die nodig zijn om Symbolic-code om te zetten naar uitvoerbare instructies. Dit omvatte een lexer om symbolen en variabelen te herkennen, een parser om tokens te verwerken tot statements en scopes, en een uitvoeringssysteem om de resulterende structuren te evalueren. De taal ondersteunt variabelen, rekenkundige bewerkingen, conditionele statements, loops, functies en returnwaarden. Door deze functionaliteiten te combineren, is Symbolic in staat tot Turing-complete berekeningen.",
         "image": {
           "src": "",
           "alt": "Interpreterimplementatie met lexer, parser en uitvoeringslogica"
@@ -1131,11 +1133,8 @@ export const projectsData = Object.freeze([
       {
         "id": "compiler",
         "layout": "text-image",
-        "title": "Van Symbolic naar Machine-instructies",
-        "content": [
-          "Naast de interpreter heb ik een compilerpipeline ontwikkeld die Symbolic-programma's omzet naar assemblycode. Het proces neemt testprogramma's, tokeniseert en parseert de instructies en genereert assemblybestanden die voor de doelhardware gecompileerd kunnen worden.",
-          "Hiermee ontstond een verbinding tussen een zelfontworpen programmeertaal op hoog niveau en de low-level instructies die door een microcontroller worden uitgevoerd. Ook heb ik het bijbehorende buildproces opgezet met Makefiles en de ARM GCC-toolchain, waarbij codegeneratie, assembleren, linken en het genereren van binaries samenkomen."
-        ],
+        "title": "Compileren en Testen op Hardware",
+        "content": "Naast de interpreter ontwikkelde ik een compilerpipeline en een unit-testingframework om Symbolic op een Arduino Due te testen. Met C++ bouwde ik een systeem dat testprogramma's genereert op basis van templates. Deze tests worden vervolgens verwerkt door Python-scripts, die ze omzetten naar assembly-code voor de doelhardware. De gegenereerde programma's worden gecompileerd, naar de Arduino Due geflasht en uitgevoerd, waarna de testresultaten worden teruggekoppeld. Hiermee bracht ik mijn eigen programmeertaal naar een daadwerkelijk embedded platform en kon ik de werking ervan niet alleen op een computer, maar ook op hardware verifiëren.",
         "image": {
           "src": "",
           "alt": "Gegenereerde assemblycode en de compiler-buildpipeline"
@@ -1144,12 +1143,8 @@ export const projectsData = Object.freeze([
       {
         "id": "embedded-testing",
         "layout": "full-image",
-        "title": "Testen op Echte Hardware",
-        "content": [
-          "Om te controleren of de gegenereerde assembly correct functioneerde, heb ik een unit-testsysteem ontwikkeld dat op een Arduino Due draait. Met C++-testtemplates worden afzonderlijke testprogramma's gegenereerd, die vervolgens naar assembly worden vertaald en voor het board worden gecompileerd.",
-          "Op de Arduino worden de gegenereerde routines uitgevoerd en worden de resultaten vergeleken met referentie-implementaties in C++. Daarnaast heb ik een eigen UART-driver geïmplementeerd om testresultaten via een seriële verbinding uit te lezen, samen met een timergebaseerde delay om de uitvoer te coördineren. Het buildproces automatiseert het genereren van tests, compileren, flashen van de Arduino en rapporteren welke tests geslaagd of mislukt zijn.",
-          "Hiermee kwamen alle onderdelen van het project samen: een eigen programmeertaal, een interpreter, een compiler en een embedded testomgeving. Het was een praktische oefening in het verbinden van softwareontwerp op hoog niveau met low-level programmeren en echte hardware."
-        ],
+        "title": "Terugblik",
+        "content": "Dit project heeft mij een veel beter inzicht gegeven in hoe programmeertalen onder de motorkap werken. Het ontwerpen van mijn eigen syntax, bouwen van een lexer en parser, beheren van de programmastatus en implementeren van de uitvoeringslogica hebben mij geholpen om concepten te begrijpen die ik normaal gesproken als vanzelfsprekend beschouw tijdens het programmeren. De combinatie van Python, C++, compilertechnieken en embedded hardware maakte dit project extra waardevol, doordat softwareontwerp, testen en low-level development hierin samenkomen.",
         "image": {
           "src": "",
           "alt": "Arduino Due waarop de gegenereerde assembly-unit-tests worden uitgevoerd"
@@ -1170,11 +1165,12 @@ export const projectsData = Object.freeze([
     ],
     "date": "2023 Q1",
     "id": "super-hotline",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner-hotline.png",
     "icon": "joystick",
     "title": "Super Hotline",
     "focus": "Singleplayer Top-down Shooter",
-    "short": "Een snelle actiegame in C++.",
+    "short": "Super Hotline is een singleplayer top-down shooter, ontwikkeld in C++ met behulp van SFML. Deze snelle shooter bevat gameplay-elementen die zijn geïnspireerd op professioneel ontwikkelde games zoals SUPERHOT en Hotline Miami.",
     "relProgLang": [
       "c-cpp"
     ],
@@ -1244,11 +1240,12 @@ export const projectsData = Object.freeze([
     ],
     "date": "2023 Q3",
     "id": "gomoku",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner-gomoku.svg",
     "icon": "dice-six",
     "title": "Go-Moku MCTS-agent",
     "focus": "Kunstmatige Intelligentie & Optimalisatie",
-    "short": "Een Go-Moku AI gebouwd met MCTS.",
+    "short": "Go(moku) is een bordspel dat wordt gespeeld met zwarte en witte stenen. Het doel is om vijf stenen op een rij te krijgen om te winnen. Dit project richt zich op het ontwikkelen van een slimme agent die het spel speelt met behulp van Monte Carlo Tree Search (MCTS).",
     "relProgLang": [
       "py"
     ],
@@ -1318,11 +1315,12 @@ export const projectsData = Object.freeze([
     ],
     "date": "2023 Q2",
     "id": "nrf24l01",
+    "descriptionComplete": false,
     "banner": "/jortdeboer_web/assets/res/projects/banner-nrf-arduino.svg",
     "icon": "code",
     "title": "nRF24L01+ Draadloze Module",
     "focus": "Embedded Systems & Hardwarecommunicatie",
-    "short": "Custom driver voor draadloze module.",
+    "short": "De nRF24L01+ is een draadloze communicatiemodule. Ik heb met behulp van HWLIB (een educatieve hardware abstraction library) een eigen driver voor deze module ontwikkeld en deze gebruikt om een op afstand bestuurbare auto te bouwen.",
     "relProgLang": [
       "c-cpp",
       "asm"
