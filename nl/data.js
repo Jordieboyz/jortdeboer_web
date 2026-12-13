@@ -151,8 +151,23 @@ export const modulesData = Object.freeze([
           "icon": "ph ph-target",
           "label": "Huidige Missie",
           "value": "Stageproject"
+        },
+        {
+          "icon": "ph ph-code",
+          "label": "Rol",
+          "value": "Systems & Embedded Developer"
+        },
+        {
+          "icon": "ph ph-game-controller",
+          "label": "Daarnaast",
+          "value": "Game developer"
         }
       ],
+      "degreeProgress": 78,
+      "degreeTimeline": "Sep 2019 - heden",
+      "statusLabel": "Status",
+      "missionStatus": "Lopend",
+      "recruitmentStatus": "Open voor recruitment. Neem contact op via de Contact-module.",
       "cards": [
         {
           "icon": "ph ph-lightning",
@@ -181,6 +196,10 @@ export const modulesData = Object.freeze([
       "dialogLabel": "details",
       "closeLabel": "Sluit hobbydetails",
       "intro": "Hoe ik oplaad, nieuwe hardware ontdek en mijn probleemoplossend vermogen buiten het werk scherp houd.",
+      "galleryLabels": {
+        "previous": "Vorige foto",
+        "next": "Volgende foto"
+      },
       "tiles": [
         {
           "id": "pcbuilding",
@@ -308,11 +327,22 @@ export const modulesData = Object.freeze([
     "shortDesc": "Programmeertalen",
     "content": {
       "intro": "Belangrijkste <strong>programmeertalen</strong> en technische vaardigheden.",
+      "detailLabels": {
+        "usage": "Waar ik het voor gebruik",
+        "clearSelection": "Selectie wissen",
+        "proficiency": "Vaardigheid",
+        "experience": "Ervaring"
+      },
+      "layerHints": [
+        "Dichtst bij de gebruiker",
+        "De verbindende laag",
+        "Dichtst bij de hardware"
+      ],
       "layers": [
         {
           "id": "L3",
           "icon": "ph ph-app-window",
-          "label": "Nederlands!",
+          "label": "APPLICATIES & GEBRUIKERSRUIMTE",
           "color": {
             "bg": "rgba(56,189,248,0.07)",
             "light": "#7dd3fc",
@@ -374,7 +404,7 @@ export const modulesData = Object.freeze([
         {
           "id": "L2",
           "icon": "ph ph-terminal-window",
-          "label": "SYSTEMS & AUTOMATION TOOLING",
+          "label": "SYSTEMEN & AUTOMATISERING",
           "color": {
             "bg": "rgba(34,197,94,0.07)",
             "light": "#86efac",
@@ -892,7 +922,7 @@ export const projectsData = Object.freeze([
     ],
     "links": [
       {
-        "site": "Gitlab",
+        "site": "Github",
         "web": "https://github.com/Jordieboyz/GD_TUR_UAS/tree/main/Game%20Development%20Tools/pixel-conquest",
         "icon": "github-logo"
       }

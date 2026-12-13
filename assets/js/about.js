@@ -37,6 +37,12 @@ const activePanelWrapper = activeModuleContainer.querySelector('.module-content-
 const panelOrigins = new WeakMap();
 let mountedPanel = activePanelWrapper.querySelector('.panel-content');
 
+pickerList.setAttribute('role', 'group');
+pickerList.setAttribute(
+    'aria-label',
+    document.documentElement.lang.toLowerCase().startsWith('nl') ? 'Kies een module' : 'Choose a module'
+);
+
 /*--------------------------------------------------------------------------- 
   + On first Load of the page / DOMContentLoaded
 ---------------------------------------------------------------------------*/
@@ -62,22 +68,14 @@ function update(idx, animate = true) {
         closeHobbyModal({ restoreFocus: false });
     }
     currentIdx = nextIdx;
-    const isMobile = window.innerWidth <= 768;
+    const isMobile = window.innerWidth <= 767;
         
     if (isMobile) {
-        const item = pickerTrack.querySelectorAll('.picker-item-wrapper')[currentIdx];
-        const itemW = item?.getBoundingClientRect().width || 160;
-        const edgeSpace = Math.max(0, (pickerTrack.clientWidth - itemW) / 2);
-        pickerList.style.paddingLeft = `${edgeSpace}px`;
-        pickerList.style.paddingRight = `${edgeSpace}px`;
+        pickerList.style.paddingLeft = '';
+        pickerList.style.paddingRight = '';
         pickerList.style.transform = 'none';
-        const itemRect = item?.getBoundingClientRect();
-        const trackRect = pickerTrack.getBoundingClientRect();
-        if (itemRect) {
-            const targetLeft = pickerTrack.scrollLeft + itemRect.left - trackRect.left -
-                (pickerTrack.clientWidth - itemRect.width) / 2;
-            pickerTrack.scrollLeft = targetLeft;
-        }
+        pickerTrack.scrollLeft = 0;
+        pickerTrack.scrollTop = 0;
     } else {
           pickerList.style.paddingLeft = '';
           pickerList.style.paddingRight = '';
@@ -99,9 +97,11 @@ function update(idx, animate = true) {
     select('.picker-item', true).forEach((item, i) => {
         const isActive = i === currentIdx;
         item.classList.toggle('active', isActive);
+        item.setAttribute('aria-pressed', String(isActive));
+        item.tabIndex = isActive ? 0 : -1;
         const dist = Math.abs(i - currentIdx);
-        item.style.opacity = isActive ? '1' : Math.max(.3, 0.3 - (dist * 0.15));
-        item.style.transform = isActive ? 'scale(1.05)' : `scale(${1 - dist * 0.05})`;
+        item.style.opacity = isMobile ? '1' : isActive ? '1' : Math.max(.3, 0.3 - (dist * 0.15));
+        item.style.transform = isMobile ? 'none' : isActive ? 'scale(1.05)' : `scale(${1 - dist * 0.05})`;
 
         if (isActive) { 
             select('.tab-text-module').innerHTML = item.querySelector('.label-text').textContent;
@@ -141,6 +141,7 @@ function scheduleLayoutUpdate() {
 }
 
 select('.available-mod-track').addEventListener('wheel', e => {
+    if (window.innerWidth <= 767) return;
     e.preventDefault();
     if (Math.abs(e.deltaY) > 5) update(currentIdx + (e.deltaY > 0 ? 1 : -1));
 }, { passive: false });
@@ -148,6 +149,26 @@ select('.available-mod-track').addEventListener('wheel', e => {
 pickerList.addEventListener('click', e => {
     const wrapper = e.target.closest('.picker-item-wrapper');
     if (wrapper) update(parseInt(wrapper.dataset.idx));
+});
+
+pickerList.addEventListener('keydown', e => {
+    const item = e.target.closest('.picker-item');
+    if (!item) return;
+    const index = Number(item.closest('.picker-item-wrapper').dataset.idx);
+    let nextIndex = index;
+    const isMobile = window.innerWidth <= 767;
+
+    if (e.key === 'ArrowRight') nextIndex = Math.min(index + 1, modulesData.length - 1);
+    else if (e.key === 'ArrowLeft') nextIndex = Math.max(index - 1, 0);
+    else if (e.key === 'ArrowDown' && !isMobile) nextIndex = Math.min(index + 1, modulesData.length - 1);
+    else if (e.key === 'ArrowUp' && !isMobile) nextIndex = Math.max(index - 1, 0);
+    else if (e.key === 'Home') nextIndex = 0;
+    else if (e.key === 'End') nextIndex = modulesData.length - 1;
+    else if (e.key !== 'Enter' && e.key !== ' ') return;
+
+    e.preventDefault();
+    update(nextIndex);
+    pickerList.querySelectorAll('.picker-item')[nextIndex]?.focus();
 });
 
 let touchStartX = null;
