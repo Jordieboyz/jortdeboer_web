@@ -227,236 +227,219 @@ export class ModuleRenderer extends BaseRenderer {
           span('label-subtext', this.data.shortDesc),
         ]),
         div('panel-content-wrapper', this.selectModule(this.options.idx))
-      ])
+      ], {
+        role: 'button',
+        tabindex: '0',
+        'aria-label': this.data.label,
+        'aria-pressed': String(this.options.idx === 0)
+      })
     ], { 'data-idx': this.options.idx }
     );
   }
 
   identityModule(){
-    return div('panel-content',[
-      div('phase-content identity-phase-1 active', [
-        div('header-content', [
-          h2('intro-headline', html(this.data.content.intro))
+    const [degree, mission, role, also] = this.data.content.specs;
+
+    return div('panel-content identity-panel',[
+      p('identity-lede', html(this.data.content.intro)),
+      div('identity-facts', [
+        div('identity-fact identity-degree', [
+          span('identity-fact-label', [i(degree.icon), degree.label]),
+          span('identity-fact-value', degree.value),
+          div('identity-progress', [
+            span('', [], { style: `width: ${this.data.content.degreeProgress}%` })
+          ], { role: 'progressbar', 'aria-label': degree.label, 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(this.data.content.degreeProgress) }),
+          span('identity-fact-meta', this.data.content.degreeTimeline)
         ]),
-        div('identity-spec-bar', this.data.content.specs.map(spec => 
-          div('spec-item',[
-            span('spec-label', [
-              i(spec.icon),
-              spec.label
-            ]),
-            span('spec-val', spec.value)
+        div('identity-fact', [
+          span('identity-fact-label', [i(mission.icon), mission.label]),
+          span('identity-fact-value', mission.value),
+          span('identity-fact-meta', [
+            span('', `${this.data.content.statusLabel}: `),
+            this.data.content.missionStatus
           ])
-        )),
-        button('btn-next', [
-          span('', translations('btn.identity.next', 'about')),
-          ph_icon('arrow-right')
-        ], {
-          onClick : (e) => {
-            e.stopPropagation();
-            emit(e.currentTarget, APP_EVENTS.MODULE_IDENTITY_SWITCH_PHASE, { phase : 2 })
-          },
-          style : "float: right;"
-        })
+        ]),
+        ...[role, also].map(spec => div('identity-fact', [
+          span('identity-fact-label', [i(spec.icon), spec.label]),
+          span('identity-fact-value', spec.value)
+        ]))
       ]),
-      div('phase-content identity-phase-2', [
-        div('cards-container', this.data.content.cards.map(card => 
-          div('vibe-card', [
-            div('card-title',[
-              div('card-icon-glow', [ 
-                i(card.icon )
-              ]),
-              span('card-label', card.label)
-            ]),
-            p('card-text', html(card.text))
-          ])
-        )),
-        button('btn-next', [
-          ph_icon('arrow-left'),
-          span('', translations('btn.identity.back', 'about'))
-        ], {
-          onClick : (e) => {
-            e.stopPropagation();
-            emit(e.currentTarget, APP_EVENTS.MODULE_IDENTITY_SWITCH_PHASE, { phase : 1 })
-          },
-          style : "float: left;"
-        })
+      div('identity-recruitment', [
+        span('', [], { 'aria-hidden': 'true' }),
+        p('', this.data.content.recruitmentStatus)
       ])
     ])
   }
   
   hobbiesModule(){
-    return div('panel-content hobbies-panel', [ 
-      div('header-content', [
-        h2('intro-headline', html(this.data.content.intro))
-      ]),
-      div('tiles-grid', this.data.content.tiles.map(tile =>
-        button('tile', [
-          div('tile-image',[], { 
-            style:`background-image: url('${tile.bg}')`,
-            'aria-hidden': 'true'
-          }),
-          div('shutter-content', [
-            h3('tile-label', [i(tile.icon), tile.label]),
-            p('tile-desc', tile.desc),
-            span('tile-action', [tile.action, ph_icon('arrow-right')])
-          ])
-        ], {
-          type: 'button',
-          'aria-haspopup': 'dialog',
-          onclick: event => {
-            event.stopPropagation();
-            emit(event.currentTarget, APP_EVENTS.MODULE_HOBBY_OPEN_MODAL, { hobbyId: tile.id });
-          }
-        })
-      )),
-      div('hobby-embedded-modal', [
-        button('modal-close-x', ph_icon('x'), {
-          type: 'button',
-          'aria-label': this.data.content.closeLabel,
-          onclick: event => {
-            event.stopPropagation();
-            emit(event.currentTarget, APP_EVENTS.MODULE_HOBBY_CLOSE_MODAL);
-          }
-        }),
-        div('modal-left-stack'),
-        div('modal-right-info')
-      ], {
-        role: 'dialog',
-        'aria-modal': 'true',
-        'aria-label': this.data.content.dialogLabel,
-        'aria-hidden': 'true'
-      })
-    ])
-  }
+    const tiles = this.data.content.tiles;
+    const selected = tiles[0];
+    const firstImage = selected.images[0];
 
-  techStackModule(){
-    function createSkillChip(layer, skill){
-      const tech = DATA.proglangs.find(entry => entry.id === skill.id) ?? {};
-      const hasSvgLogo = typeof tech.svg === 'string' && tech.svg.trim().toLowerCase().endsWith('.svg');
-
-      return div('chip', [
-          div('chip-icon', hasSvgLogo
-            ? img('chip-logo', [], { src: tech.svg, alt: `${tech.title || skill.id} logo` })
-            : [i(tech.icon || 'ph ph-code')]
-          ),
-          div('chip-info',[
-            div('chip-title', tech.title || skill.id),
-            div('chip-subtitle', tech.subtitle || '')
-          ])
-        ], { 
-          role: 'button',
-          tabindex: '0',
-          'aria-label': tech.title || skill.id,
-          onclick : (e) => { 
-            e.stopPropagation(); 
-            emit(e.currentTarget, APP_EVENTS.MODULE_TECHSTACK_SELECT_NODE, 
-              {
-                layerId : layer.id, 
-                skillId : skill.id,
-              }
-            )
-          },
-          onKeydown: e => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              e.currentTarget.click();
+    return div('panel-content hobbies-panel', [
+      div('hobby-gallery', [
+        div('hobby-options', tiles.map((tile, index) =>
+          button(`hobby-option${index === 0 ? ' is-selected' : ''}`, [
+            i(tile.icon),
+            span('', tile.label)
+          ], {
+            type: 'button',
+            'data-hobby-select': '',
+            'data-hobby-id': tile.id,
+            'aria-pressed': String(index === 0),
+            onclick: event => {
+              event.stopPropagation();
+              emit(event.currentTarget, APP_EVENTS.MODULE_HOBBY_SELECT_IMAGE, {
+                hobbyId: tile.id,
+                imageIndex: 0
+              });
             }
-          },
-          style : `--node-color: ${tech.color || layer.color.light}; --node-glow: ${tech.glow || 'transparent'};`
-        }
-      )
-    }
-
-    function createStackRack(layer){
-      return div(`slab slab-${layer.id}`, [
-          div('slab-tab', [
-            span("num", layer.id.slice(-1)),
-            span("label", layer.label),
-          ]),
-          div(`slab-nodes grid-${layer.id}`, layer.techskill.map(s => createSkillChip(layer, s)))
-        ], { 
-          style : `--slab-bg: ${layer.color.bg}; --slab-light: ${layer.color.light}; --slab-dark: ${layer.color.dark};`
-        }
-      )
-    }
-
-    return div('panel-content techstack-panel', [ 
-      div('hud-canvas',[
-        div('stack-rack', [ 
-          this.data.content.layers.map(layer => createStackRack(layer)),
-          div('layer-slider', [
-            button('slider-arrow', ph_icon('caret-left'), { 
-              onClick : (e) => {
-                e.stopPropagation(); 
-                emit(e.currentTarget, APP_EVENTS.MODULE_TECHSTACK_SHIFT_LAYER, 
-                  {
-                    dir : -1
-                  }
-                )
-              }
-            }),
-            div('slider-viewport',[
-              div('slider-head',[
-                div('slider-label',[
-                  span('num sld-num'),
-                  span("label sld-label"),
-                ]),
-                div('slider-dots')
-              ]),
-              div('slider-track')
+          })
+        )),
+        div('hobby-gallery-main', [
+          div('hobby-photo-column', [
+            div('hobby-photo-stage', [
+              img('hobby-main-image', [], {
+                src: firstImage.src,
+                alt: firstImage.alt
+              }),
+              span('hobby-photo-caption', firstImage.alt),
+              span('hobby-photo-count', `1 / ${selected.images.length}`, { 'aria-live': 'polite' }),
+              button('hobby-photo-arrow is-previous', ph_icon('caret-left'), {
+                type: 'button',
+                'aria-label': this.data.content.galleryLabels.previous,
+                onclick: event => {
+                  event.stopPropagation();
+                  emit(event.currentTarget, APP_EVENTS.MODULE_HOBBY_SELECT_IMAGE, {
+                    hobbyId: event.currentTarget.closest('.hobbies-panel').dataset.activeHobby,
+                    direction: -1
+                  });
+                }
+              }),
+              button('hobby-photo-arrow is-next', ph_icon('caret-right'), {
+                type: 'button',
+                'aria-label': this.data.content.galleryLabels.next,
+                onclick: event => {
+                  event.stopPropagation();
+                  emit(event.currentTarget, APP_EVENTS.MODULE_HOBBY_SELECT_IMAGE, {
+                    hobbyId: event.currentTarget.closest('.hobbies-panel').dataset.activeHobby,
+                    direction: 1
+                  });
+                }
+              })
             ]),
-            button('slider-arrow', ph_icon('caret-right'), { 
-              onClick : (e) => {
-                e.stopPropagation(); 
-                emit(e.currentTarget, APP_EVENTS.MODULE_TECHSTACK_SHIFT_LAYER, 
-                  {
-                    dir : 1
-                  }
-                )
-              } 
-            })
-          ])
-        ]),
-        div('detail-drawer', [
-          div('drawer-header', [
-            div('drawer-info', [
-              div('drawer-icon', img('drawer-logo', [], { alt: 'Technology logo' })),
-              div('__', [
-                div('drawer-title'), //fill in by js
-                span('drawer-layer')  //fill in by js
-              ])
-            ]),
-            button('btn-close', ph_icon('x'), { 
-              onClick : (e) => {
-                e.stopPropagation(); 
-                emit(e.currentTarget, APP_EVENTS.MODULE_TECHSTACK_CLEAR_SELECTION)
-              } 
-            })
+            div('hobby-thumbnails', selected.images.map((image, index) =>
+              button(`hobby-thumbnail${index === 0 ? ' is-selected' : ''}`, [
+                img('', [], { src: image.src, alt: '' })
+              ], {
+                type: 'button',
+                'aria-label': image.alt,
+                'aria-pressed': String(index === 0),
+                'data-hobby-image': String(index),
+                onclick: event => {
+                  event.stopPropagation();
+                  emit(event.currentTarget, APP_EVENTS.MODULE_HOBBY_SELECT_IMAGE, {
+                    hobbyId: event.currentTarget.closest('.hobbies-panel').dataset.activeHobby,
+                    imageIndex: index
+                  });
+                }
+              })
+            ))
           ]),
-          div('detail-body',[
-            div('detail-grid',[
-              // need to automate !
-              div('detail-section',[
-                div('section-label', 'WHAT I USE IT FOR'),
-                p('section-text') //fill in by js
-              ]),
-                            div('detail-section',[
-                div('section-label', 'TOOLS / ECOSYSTEM'),
-                div('eco-grid') //fill in by js
-              ]),
-                 div('detail-section',[
-                div('section-label', 'PROFICIENCY & EXPERIENCE'),
-                div('spec-matrix') //fill in by js
-              ]),
-              div('detail-section',[
-                div('section-label', 'RELATED PROJECTS'),
-                div('projects-list') //fill in by js
-              ]),
-            ])
+          div('hobby-copy', [
+            h3('hobby-title', selected.label),
+            p('hobby-description', selected.detail)
           ])
         ])
       ])
-    ])
+    ], {
+      'data-active-hobby': selected.id,
+      'data-active-image': '0'
+    })
+  }
+
+  techStackModule(){
+    const content = this.data.content;
+
+    function createSkillButton(layer, skill, isSelected){
+      const tech = DATA.proglangs.find(entry => entry.id === skill.id) ?? {};
+      const hasSvgLogo = typeof tech.svg === 'string' && tech.svg.trim().toLowerCase().endsWith('.svg');
+
+      return button(`tech-skill${isSelected ? ' is-selected' : ''}`, [
+          span('tech-skill-logo', hasSvgLogo
+            ? img('', [], { src: tech.svg, alt: '' })
+            : [i(tech.icon || 'ph ph-code')]
+          ),
+          span('tech-skill-copy', [
+            span('tech-skill-name', tech.title || skill.id),
+            span('tech-skill-subtitle', tech.subtitle || '')
+          ])
+        ], {
+          type: 'button',
+          'aria-label': tech.title || skill.id,
+          'aria-pressed': String(isSelected),
+          'data-layer-id': layer.id,
+          'data-skill-id': skill.id,
+          onclick: event => {
+            event.stopPropagation();
+            emit(event.currentTarget, APP_EVENTS.MODULE_TECHSTACK_SELECT_NODE, {
+              layerId: layer.id,
+              skillId: skill.id
+            });
+          },
+          style: `--node-color: ${tech.color || layer.color.light};`
+        });
+    }
+
+    function createLayer(layer, layerIndex){
+      const isOpen = false;
+      const layerContent = div('tech-layer-content', [
+        div('tech-layer-inner', [
+          div('tech-skill-grid', layer.techskill.map((skill, index) =>
+            createSkillButton(layer, skill, isOpen && index === 0)
+          )),
+          div('tech-selected-detail', [], {
+            id: `tech-detail-${layer.id}`,
+            'aria-live': 'polite',
+            'aria-hidden': 'true'
+          })
+        ])
+      ], { id: `tech-layer-content-${layer.id}` });
+      layerContent.inert = !isOpen;
+
+      return div(`tech-layer${isOpen ? ' is-open' : ''}`, [
+        button('tech-layer-toggle', [
+          span('tech-layer-number', layer.id.slice(-1)),
+          span('tech-layer-heading', [
+            span('tech-layer-name', layer.label),
+            span('tech-layer-hint', content.layerHints[layerIndex])
+          ]),
+          span('tech-layer-logos', layer.techskill.map(skill => {
+            const tech = DATA.proglangs.find(entry => entry.id === skill.id) ?? {};
+            return typeof tech.svg === 'string'
+              ? img('', [], { src: tech.svg, alt: '', 'aria-hidden': 'true' })
+              : i(tech.icon || 'ph ph-code');
+          })),
+          span('tech-layer-chevron', ph_icon('caret-down'))
+        ], {
+          type: 'button',
+          'aria-expanded': String(isOpen),
+          'aria-controls': `tech-layer-content-${layer.id}`,
+          onclick: event => {
+            event.stopPropagation();
+            emit(event.currentTarget, APP_EVENTS.MODULE_TECHSTACK_SHIFT_LAYER, {
+              layerId: layer.id
+            });
+          }
+        }),
+        layerContent
+      ], { 'data-layer-id': layer.id, style: `--layer-color: ${layer.color.light};` });
+    }
+
+    return div('panel-content techstack-panel', [
+      p('techstack-intro', html(content.intro)),
+      div('tech-layers', content.layers.map(createLayer))
+    ]);
   }
 
   educationModule(){

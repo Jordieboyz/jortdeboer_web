@@ -25,6 +25,7 @@ export const APP_EVENTS = {
 
   MODULE_HOBBY_OPEN_MODAL :           'open-hobby-modal',
   MODULE_HOBBY_CLOSE_MODAL :          'close-hobby-modal',
+  MODULE_HOBBY_SELECT_IMAGE :         'select-hobby-image',
 
   MODULE_EDUCATION_SELECT_NODE :      'select-edu-node',
 

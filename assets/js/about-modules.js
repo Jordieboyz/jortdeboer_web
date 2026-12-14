@@ -1,12 +1,16 @@
-import { modulesData, projectsData, proglangs, localTranslations  } from "content-data"
+import { modulesData, proglangs } from "content-data"
 import { APP_EVENTS } from "./events.js";
 
 document.addEventListener(APP_EVENTS.MODULE_IDENTITY_SWITCH_PHASE, ({ detail })     => { switchModulePhase(detail.phase); });
 document.addEventListener(APP_EVENTS.MODULE_TECHSTACK_SELECT_NODE, ({ detail })     => { selectNode(detail.layerId, detail.skillId); });
-document.addEventListener(APP_EVENTS.MODULE_TECHSTACK_SHIFT_LAYER, ({ detail })     => { shiftLayer(detail.dir); });
+document.addEventListener(APP_EVENTS.MODULE_TECHSTACK_SHIFT_LAYER, ({ detail })     => {
+  if (detail.layerId) openLayer(detail.layerId);
+  else shiftLayer(detail.dir);
+});
 document.addEventListener(APP_EVENTS.MODULE_TECHSTACK_CLEAR_SELECTION, ({ detail }) => { clearSelection(); });
 document.addEventListener(APP_EVENTS.MODULE_HOBBY_CLOSE_MODAL, () => { closeHobbyModal(); });
 document.addEventListener(APP_EVENTS.MODULE_HOBBY_OPEN_MODAL, ({ detail }) => { openHobbyModal(detail.hobbyId); });
+document.addEventListener(APP_EVENTS.MODULE_HOBBY_SELECT_IMAGE, ({ detail }) => { selectHobbyImage(detail); });
 document.addEventListener(APP_EVENTS.MODULE_EDUCATION_SELECT_NODE, ({ detail })     => { selectEducationNode(detail.nodeIdx); });
 document.addEventListener(APP_EVENTS.MODULE_GITHUB_FETCH_DATA, ({ detail })         => { fetchGitHubData(detail.forceRefresh); });
 document.addEventListener('click', event => {
@@ -14,8 +18,7 @@ document.addEventListener('click', event => {
 });
 
 
-let activeNodeId = null;
-let activeLayerIndex = 0;
+let activeLayerId = null;
 let activeHobbyTrigger = null;
 
 function getTechSkill(skill) {
@@ -27,10 +30,7 @@ const LAYERS = getData('techstack').layers.map(layer => ({
   ...layer,
   techskill: layer.techskill.map(getTechSkill)
 }));
-const LAYER_ORDER = LAYERS.map(layer => layer.id) ?? []
-const PROJECT_LANGUAGE_ALIASES = {
-  js: ['js', 'javascript']
-};
+const LAYER_ORDER = LAYERS.map(layer => layer.id);
 
 window.addEventListener('DOMContentLoaded', () => {
   selectEducationNode(0)
@@ -77,152 +77,176 @@ function getData(key, content = true){
             modulesData.find(module => module.id === key) 
 }
 
-function createChipHTML(node) {
-  const hasSvgLogo = typeof node.svg === 'string' && node.svg.trim().toLowerCase().endsWith('.svg');
-  const iconHTML = hasSvgLogo
-    ? `<img class="chip-logo" src="${node.svg}" alt="${node.title} logo">`
-    : `<i class="${node.icon || 'ph ph-code'}" aria-hidden="true"></i>`;
-
-  return `
-    <button type="button" data-node="${node.id}" class="chip"
-          aria-label="${node.title}"
-          style="--node-color:${node.color}; --node-glow:${node.glow};">
-      <div class="chip-icon">${iconHTML}</div>
-      <div class="chip-info">
-        <div class="chip-title">${node.title}</div>
-        <div class="chip-subtitle">${node.subtitle}</div>
-      </div>
-    </button>
-  `;
-}
-
-function updateChipStates(nodeId) {
-  document.querySelectorAll('.chip').forEach(el => {
-    const isActive = el.dataset.node === nodeId;
-    el.classList.toggle('is-active', isActive);
-    el.classList.toggle('is-dimmed', !isActive);
-  });
-}
-
-// slideDir: 1 = came from the right (next layer), -1 = came from the left (prev layer), omitted = no slide
-export function selectNode(layerId, nodeId, slideDir) {
+export function selectNode(layerId, nodeId) {
   const layer = LAYERS.find(layer => layer.id === layerId);
-  if (!layer) return;
-
-  // select node based on layer ID
-  if (activeNodeId === nodeId && !slideDir) { 
-    clearSelection(); 
-    return; 
-  }
-
+  const panel = document.querySelector('.techstack-panel');
+  if (!layer || !panel) return;
   const node = layer.techskill.find(n => n.id === nodeId);
   if (!node) return;
 
-  activeNodeId = nodeId;
-  activeLayerIndex = LAYER_ORDER.indexOf(layer.id);
-
-  updateDrawerContent(layer, node)
-  renderSlider(layer, slideDir);
-  updateChipStates(nodeId);
-
-  document.querySelector('.detail-drawer').classList.add('is-open');
-  document.querySelector('.stack-rack').classList.add('is-compact');
-
-  LAYER_ORDER.forEach(l => {
-    document.querySelector(`.slab-${l}`)?.classList.toggle('is-active-layer', l === layer.id);
-  });
-}
-
-function renderSlider(layer, slideDir) {
-  const slider = document.querySelector('.layer-slider');
-
-  slider.style.setProperty('--layer-accent', layer.color.light);
-  document.querySelector('.slider-label .num').textContent = layer.id.slice(-1);
-  document.querySelector('.slider-label .label').textContent = layer.label;
-
-  const track = document.querySelector('.slider-track');
-  track.innerHTML = layer.techskill.map(n => createChipHTML(n)).join('');
-  track.querySelectorAll('.chip[data-node]').forEach(chip => {
-    chip.addEventListener('click', event => {
-      event.stopPropagation()
-      selectNode(layer.id, chip.dataset.node);
-    });
-  });
-  track.classList.remove('anim-right', 'anim-left');
-  if (slideDir === 1 || slideDir === -1) {
-    void track.offsetWidth;
-    track.classList.add(slideDir === 1 ? 'anim-right' : 'anim-left');
+  const selectedSkill = panel.querySelector('.tech-skill.is-selected');
+  if (selectedSkill?.dataset.layerId === layerId && selectedSkill.dataset.skillId === nodeId) {
+    clearSelection();
+    return;
   }
 
-  document.querySelector('.slider-dots').innerHTML = LAYER_ORDER
-    .map((l, i) => `<span class="slider-dot ${i === activeLayerIndex ? 'is-active' : ''}"></span>`)
-    .join('');
+  activeLayerId = layer.id;
+  panel.querySelector('.tech-layers').classList.add('has-open-layer');
+  panel.querySelectorAll('.tech-layer').forEach(layerElement => {
+    const isActiveLayer = layerElement.dataset.layerId === layer.id;
+    layerElement.classList.toggle('is-open', isActiveLayer);
+    layerElement.classList.toggle('has-selection', isActiveLayer);
+    layerElement.querySelector('.tech-layer-toggle')?.setAttribute('aria-expanded', String(isActiveLayer));
+    layerElement.querySelector('.tech-layer-content').inert = !isActiveLayer;
+  });
+  panel.querySelectorAll('.tech-skill').forEach(skillButton => {
+    const isSelected = skillButton.dataset.layerId === layer.id && skillButton.dataset.skillId === node.id;
+    skillButton.classList.toggle('is-selected', isSelected);
+    skillButton.setAttribute('aria-pressed', String(isSelected));
+  });
+  panel.querySelectorAll('.tech-selected-detail').forEach(detail => {
+    if (detail.id === `tech-detail-${layer.id}`) return;
+    detail.replaceChildren();
+    detail.setAttribute('aria-hidden', 'true');
+    detail.classList.remove('is-updating');
+  });
+  renderTechDetail(layer, node);
+}
+
+function openLayer(layerId) {
+  if (!LAYERS.some(layer => layer.id === layerId)) return;
+  const panel = document.querySelector('.techstack-panel');
+  if (!panel) return;
+
+  const nextLayerId = activeLayerId === layerId ? null : layerId;
+  activeLayerId = nextLayerId;
+  clearSelection();
+  panel.querySelector('.tech-layers').classList.toggle('has-open-layer', Boolean(nextLayerId));
+  panel.querySelectorAll('.tech-layer').forEach(layer => {
+    const isOpen = layer.dataset.layerId === nextLayerId;
+    layer.classList.toggle('is-open', isOpen);
+    layer.querySelector('.tech-layer-toggle')?.setAttribute('aria-expanded', String(isOpen));
+    layer.querySelector('.tech-layer-content').inert = !isOpen;
+  });
 }
 
 export function shiftLayer(dir) {
-  const newIndex = (activeLayerIndex + dir + LAYER_ORDER.length) % LAYER_ORDER.length;
-  const items = LAYERS.find(l => l.id === LAYER_ORDER[newIndex]).techskill
-  selectNode(LAYER_ORDER[newIndex], items[0].id, dir);
+  const currentIndex = Math.max(0, LAYER_ORDER.indexOf(activeLayerId));
+  const newIndex = (currentIndex + dir + LAYER_ORDER.length) % LAYER_ORDER.length;
+  openLayer(LAYER_ORDER[newIndex]);
 }
 
 
-function updateDrawerContent(layer, node) {
-  const detail_drawer = document.querySelector('.detail-drawer');
+function renderTechDetail(layer, node) {
+  const detail = document.getElementById(`tech-detail-${layer.id}`);
+  if (!detail) return;
+  const labels = getData('techstack').detailLabels;
+  const spec = node.meta?.spec || {};
 
-  detail_drawer.style.setProperty('--node-color', node.color || layer.color.light)
-  const drawerLogo = detail_drawer.querySelector('.drawer-info img')
-  const hasSvgLogo = typeof node.svg === 'string' && node.svg.trim().toLowerCase().endsWith('.svg')
-  drawerLogo.hidden = !hasSvgLogo
-  if (hasSvgLogo) {
-    drawerLogo.src = node.svg
-    drawerLogo.alt = `${node.title} logo`
-  } else {
-    drawerLogo.removeAttribute('src')
-  }
-  detail_drawer.querySelector('.drawer-title').textContent = node.title
-  detail_drawer.querySelector('.drawer-layer').textContent = layer.id
-  
-  const proficiency = node.meta.spec?.proficiency || '';
-  const experience = node.meta.spec?.experience || '';
-  detail_drawer.querySelector('.spec-matrix').innerHTML = [
-    ['PROFICIENCY', proficiency],
-    ['EXPERIENCE', experience]
-  ].filter(([, value]) => value).map(([label, value]) => 
-    `<div class="tech-spec-item">
-        <span class="tech-spec-key">${label}:</span> 
-        <span class="tech-spec-val">${value}</span>
-      </div>`
-  ).join('')
+  detail.replaceChildren();
+  const usageTitle = document.createElement('h4');
+  usageTitle.textContent = labels.usage;
+  const clearButton = document.createElement('button');
+  clearButton.type = 'button';
+  clearButton.className = 'tech-detail-close';
+  clearButton.setAttribute('aria-label', labels.clearSelection);
+  clearButton.textContent = '×';
+  clearButton.addEventListener('click', event => {
+    event.stopPropagation();
+    const selectedSkill = detail.closest('.techstack-panel')?.querySelector('.tech-skill.is-selected');
+    clearSelection();
+    selectedSkill?.focus();
+  });
+  const usageText = document.createElement('p');
+  usageText.textContent = node.meta?.usage || node.subtitle || '';
+  const facts = document.createElement('div');
+  facts.className = 'tech-detail-facts';
 
-  detail_drawer.querySelector('.section-text').textContent = node.meta?.usage || node.description || node.subtitle || '';
-  detail_drawer.querySelector('.eco-grid').innerHTML = (node.meta?.ecosystem || node.ecosystem || [])
-    .map(eco => `<span class="eco-tag">${eco}</span>`)
-    .join('');
+  [
+    [labels.proficiency, spec.proficiency],
+    [labels.experience, spec.experience]
+  ].filter(([, value]) => value).forEach(([label, value]) => {
+    const fact = document.createElement('p');
+    const name = document.createElement('span');
+    const result = document.createElement('strong');
+    name.textContent = label;
+    result.textContent = value;
+    fact.append(name, result);
+    facts.append(fact);
+  });
 
-
-  const matchingLanguageIds = PROJECT_LANGUAGE_ALIASES[node.id] || [node.id];
-  const relatedProjects = projectsData.filter(project =>
-    matchingLanguageIds.some(id => project.relProgLang?.includes(id))
-  ).slice(0, 2);
-  detail_drawer.querySelector('.projects-list').innerHTML = relatedProjects.length
-    ? relatedProjects.map(project => `
-        <a class="project-card" href="projects.html#${project.id}">
-          <div class="project-name">${project.title}</div>
-          <div class="project-detail">${project.focus || project.short || ''}</div>
-        </a>
-      `).join('')
-    : '<div class="project-detail">No related projects found.</div>';
+  detail.append(clearButton, usageTitle, usageText, facts);
+  detail.setAttribute('aria-hidden', 'false');
+  detail.classList.remove('is-updating');
+  void detail.offsetWidth;
+  detail.classList.add('is-updating');
 }
 
 export function clearSelection() {
-  activeNodeId = null;
-  document.querySelector('.detail-drawer').classList.remove('is-open');
-  document.querySelector('.stack-rack').classList.remove('is-compact');
+  const panel = document.querySelector('.techstack-panel');
+  panel?.querySelectorAll('.tech-layer').forEach(layer => layer.classList.remove('has-selection'));
+  panel?.querySelectorAll('.tech-skill').forEach(button => {
+    button.classList.remove('is-selected');
+    button.setAttribute('aria-pressed', 'false');
+  });
+  panel?.querySelectorAll('.tech-selected-detail').forEach(detail => {
+    detail.replaceChildren();
+    detail.setAttribute('aria-hidden', 'true');
+    detail.classList.remove('is-updating');
+  });
+}
 
-  LAYER_ORDER.forEach(l => document.querySelector(`.slab-${l}`)?.classList.remove('is-active-layer'));
-  document.querySelectorAll('.chip').forEach(el => el.classList.remove('is-active', 'is-dimmed'));
-  document.querySelector('.slider-track').innerHTML = '';
-  document.querySelector('.slider-dots').innerHTML = '';
+function selectHobbyImage({ hobbyId, imageIndex, direction }) {
+  const panel = document.querySelector('.hobbies-panel');
+  const hobby = getData('hobbies').tiles.find(tile => tile.id === hobbyId);
+  if (!panel || !hobby?.images.length) return;
+
+  const activeHobby = panel.dataset.activeHobby;
+  const previousIndex = activeHobby === hobbyId
+    ? Number(panel.dataset.activeImage) || 0
+    : 0;
+  const nextIndex = Number.isInteger(imageIndex)
+    ? imageIndex
+    : (previousIndex + direction + hobby.images.length) % hobby.images.length;
+  const photoIndex = Math.max(0, Math.min(nextIndex, hobby.images.length - 1));
+  const photo = hobby.images[photoIndex];
+
+  panel.dataset.activeHobby = hobby.id;
+  panel.dataset.activeImage = String(photoIndex);
+  const mainImage = panel.querySelector('.hobby-main-image');
+  mainImage.classList.add('is-changing');
+  mainImage.src = photo.src;
+  mainImage.alt = photo.alt;
+  requestAnimationFrame(() => requestAnimationFrame(() => mainImage.classList.remove('is-changing')));
+  panel.querySelector('.hobby-photo-caption').textContent = photo.alt;
+  panel.querySelector('.hobby-photo-count').textContent = `${photoIndex + 1} / ${hobby.images.length}`;
+  panel.querySelector('.hobby-title').textContent = hobby.label;
+  panel.querySelector('.hobby-description').textContent = hobby.detail;
+
+  panel.querySelectorAll('.hobby-option').forEach(option => {
+    const isSelected = option.dataset.hobbyId === hobby.id;
+    option.classList.toggle('is-selected', isSelected);
+    option.setAttribute('aria-pressed', String(isSelected));
+  });
+
+  const thumbnails = panel.querySelector('.hobby-thumbnails');
+  thumbnails.replaceChildren(...hobby.images.map((image, index) => {
+    const thumbnail = document.createElement('button');
+    thumbnail.type = 'button';
+    thumbnail.className = `hobby-thumbnail${index === photoIndex ? ' is-selected' : ''}`;
+    thumbnail.setAttribute('aria-label', image.alt);
+    thumbnail.setAttribute('aria-pressed', String(index === photoIndex));
+    thumbnail.dataset.hobbyImage = String(index);
+    const thumbnailImage = document.createElement('img');
+    thumbnailImage.src = image.src;
+    thumbnailImage.alt = '';
+    thumbnail.append(thumbnailImage);
+    thumbnail.addEventListener('click', event => {
+      event.stopPropagation();
+      selectHobbyImage({ hobbyId: hobby.id, imageIndex: index });
+    });
+    return thumbnail;
+  }));
 }
 
 

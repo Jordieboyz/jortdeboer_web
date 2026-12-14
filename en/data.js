@@ -151,8 +151,23 @@ export const modulesData = Object.freeze([
           "icon": "ph ph-target",
           "label": "Current Mission",
           "value": "Internship Project"
+        },
+        {
+          "icon": "ph ph-code",
+          "label": "Role",
+          "value": "Systems & Embedded Developer"
+        },
+        {
+          "icon": "ph ph-game-controller",
+          "label": "Also",
+          "value": "Game developer"
         }
       ],
+      "degreeProgress": 78,
+      "degreeTimeline": "Sep 2019 - present",
+      "statusLabel": "Status",
+      "missionStatus": "In progress",
+      "recruitmentStatus": "Open for recruitment. Reach out via the Contact module.",
       "cards": [
         {
           "icon": "ph ph-lightning",
@@ -181,6 +196,10 @@ export const modulesData = Object.freeze([
       "dialogLabel": "details",
       "closeLabel": "Close hobby details",
       "intro": "How I recharge, explore new hardware, and keep my problem-solving skills sharp outside work.",
+      "galleryLabels": {
+        "previous": "Previous photo",
+        "next": "Next photo"
+      },
       "tiles": [
         {
           "id": "pcbuilding",
@@ -308,6 +327,17 @@ export const modulesData = Object.freeze([
     "shortDesc": "Programming Languages",
     "content": {
       "intro": "Core <strong>programming languages</strong> and primary technical capabilities.",
+      "detailLabels": {
+        "usage": "What I use it for",
+        "clearSelection": "Clear selection",
+        "proficiency": "Proficiency",
+        "experience": "Experience"
+      },
+      "layerHints": [
+        "Closest to the user",
+        "The glue in between",
+        "Closest to the hardware"
+      ],
       "layers": [
         {
           "id": "L3",
@@ -892,7 +922,7 @@ export const projectsData = Object.freeze([
     ],
     "links": [
       {
-        "site": "Gitlab",
+        "site": "Github",
         "web": "https://github.com/Jordieboyz/GD_TUR_UAS/tree/main/Game%20Development%20Tools/pixel-conquest",
         "icon": "github-logo"
       }

@@ -38,8 +38,47 @@
               "nl": "Stageproject",
               "en": "Internship Project"
             }
+          },
+          {
+            "icon": "ph ph-code",
+            "label": {
+              "nl": "Rol",
+              "en": "Role"
+            },
+            "value": {
+              "nl": "Systems & Embedded Developer",
+              "en": "Systems & Embedded Developer"
+            }
+          },
+          {
+            "icon": "ph ph-game-controller",
+            "label": {
+              "nl": "Daarnaast",
+              "en": "Also"
+            },
+            "value": {
+              "nl": "Game developer",
+              "en": "Game developer"
+            }
           }
         ],
+        "degreeProgress": 78,
+        "degreeTimeline": {
+          "nl": "Sep 2019 - heden",
+          "en": "Sep 2019 - present"
+        },
+        "statusLabel": {
+          "nl": "Status",
+          "en": "Status"
+        },
+        "missionStatus": {
+          "nl": "Lopend",
+          "en": "In progress"
+        },
+        "recruitmentStatus": {
+          "nl": "Open voor recruitment. Neem contact op via de Contact-module.",
+          "en": "Open for recruitment. Reach out via the Contact module."
+        },
         "cards": [
           {
             "icon": "ph ph-lightning",
@@ -100,6 +139,16 @@
         "intro": {
           "nl": "Hoe ik oplaad, nieuwe hardware ontdek en mijn probleemoplossend vermogen buiten het werk scherp houd.",
           "en": "How I recharge, explore new hardware, and keep my problem-solving skills sharp outside work."
+        },
+        "galleryLabels": {
+          "previous": {
+            "nl": "Vorige foto",
+            "en": "Previous photo"
+          },
+          "next": {
+            "nl": "Volgende foto",
+            "en": "Next photo"
+          }
         },
         "tiles": [
           {
@@ -378,13 +427,45 @@
           "nl": "Belangrijkste <strong>programmeertalen</strong> en technische vaardigheden.",
           "en": "Core <strong>programming languages</strong> and primary technical capabilities."
         },
+        "detailLabels": {
+          "usage": {
+            "nl": "Waar ik het voor gebruik",
+            "en": "What I use it for"
+          },
+          "clearSelection": {
+            "nl": "Selectie wissen",
+            "en": "Clear selection"
+          },
+          "proficiency": {
+            "nl": "Vaardigheid",
+            "en": "Proficiency"
+          },
+          "experience": {
+            "nl": "Ervaring",
+            "en": "Experience"
+          }
+        },
+        "layerHints": [
+          {
+            "nl": "Dichtst bij de gebruiker",
+            "en": "Closest to the user"
+          },
+          {
+            "nl": "De verbindende laag",
+            "en": "The glue in between"
+          },
+          {
+            "nl": "Dichtst bij de hardware",
+            "en": "Closest to the hardware"
+          }
+        ],
         "layers": [
           {
             "id": "L3",
             "icon": "ph ph-app-window",
             "label": {
               "en" : "USER-SPACE & APPLICATIONS",
-              "nl" : "Nederlands!"
+              "nl" : "APPLICATIES & GEBRUIKERSRUIMTE"
             },
             "color": {
               "bg": "rgba(56,189,248,0.07)",
@@ -477,7 +558,10 @@
           {
             "id": "L2",
             "icon": "ph ph-terminal-window",
-            "label": "SYSTEMS & AUTOMATION TOOLING",
+            "label": {
+              "en": "SYSTEMS & AUTOMATION TOOLING",
+              "nl": "SYSTEMEN & AUTOMATISERING"
+            },
             "color": {
               "bg": "rgba(34,197,94,0.07)",
               "light": "#86efac",
@@ -521,7 +605,10 @@
           {
             "id": "L1",
             "icon": "ph ph-cpu",
-            "label": "BARE-METAL & EMBEDDED (HAL)",
+            "label": {
+              "en": "BARE-METAL & EMBEDDED (HAL)",
+              "nl": "BARE-METAL & EMBEDDED (HAL)"
+            },
             "color": {
               "bg": "rgba(244,63,94,0.07)",
               "light": "#fca5a5",
